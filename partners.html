@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="征远科技诚邀合作伙伴，开放经销代理、技术合作、项目共建等多种合作模式，共同开创智能化未来。">
+    <meta name="keywords" content="征远科技合作伙伴,招商加盟,经销代理,技术合作,渠道合作">
+    <title>合作伙伴 - 征远科技（杭州）有限公司</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        body { overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .page-title { background: linear-gradient(135deg, rgba(0,51,102,0.85), rgba(0,102,204,0.85)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1920&h=400&fit=crop') center/cover; padding: 80px 0; text-align: center; margin-bottom: 60px; }
+        .page-title h1 { font-size: 36px; color: white; }
+        .page-title p { color: rgba(255,255,255,0.9); margin-top: 10px; font-size: 16px; }
+        .section-title { font-size: 28px; margin-bottom: 30px; color: #333; position: relative; padding-left: 20px; }
+        .section-title::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 24px; background-color: #0066cc; }
+        .section-subtitle { color: #666; font-size: 15px; line-height: 1.8; max-width: 800px; margin-bottom: 35px; padding-left: 20px; }
+
+        .navbar { background-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 17px; font-weight: bold; color: #0066cc; white-space: nowrap; letter-spacing: 0.5px; }
+        .nav-toggle { display: none; background: none; border: none; font-size: 28px; color: #0066cc; cursor: pointer; padding: 5px 10px; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-item { position: relative; }
+        .nav-links a { color: #333; font-size: 15px; padding: 5px 0; position: relative; transition: color 0.3s; }
+        .nav-links a:hover { color: #0066cc; }
+        .nav-links a.active { color: #0066cc; }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background-color: #0066cc; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 5px; min-width: 220px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1001; }
+        .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu a { display: block; padding: 12px 20px; color: #333; transition: all 0.3s; }
+        .dropdown-menu a:hover { background-color: #f8f9fa; color: #0066cc; }
+        .search-box { display: flex; align-items: center; gap: 5px; }
+        .search-box input { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; width: 160px; }
+        .search-box button { padding: 6px 12px; background-color: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+
+        .intro-section { margin-bottom: 60px; }
+        .intro-card { background: linear-gradient(135deg, #f8f9fa, #e8f0fe); border-radius: 15px; padding: 50px 60px; position: relative; border-left: 5px solid #0066cc; }
+        .intro-badge { display: inline-block; background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(255,107,53,0.3); }
+        .intro-card h2 { font-size: 24px; color: #333; margin-bottom: 18px; }
+        .intro-card p { color: #555; line-height: 1.9; font-size: 15px; margin-bottom: 12px; }
+        .intro-card .signature { margin-top: 25px; color: #0066cc; font-style: italic; font-size: 14px; }
+
+        .cooperation-advantages { margin-bottom: 60px; padding: 60px 0; background-color: #f8f9fa; }
+        .advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .advantage-card { text-align: center; padding: 35px 25px; background-color: white; border-radius: 10px; transition: transform 0.3s, box-shadow 0.3s; border-bottom: 3px solid transparent; }
+        .advantage-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-bottom-color: #0066cc; }
+        .advantage-icon { font-size: 48px; margin-bottom: 20px; display: block; }
+        .advantage-card h3 { font-size: 20px; margin-bottom: 15px; color: #333; }
+        .advantage-card p { color: #666; line-height: 1.7; font-size: 14px; }
+
+        .cooperation-modes { margin-bottom: 60px; }
+        .modes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .mode-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; border-top: 4px solid #0066cc; }
+        .mode-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
+        .mode-header { background: linear-gradient(135deg, #0066cc, #003d7a); color: white; padding: 25px; text-align: center; }
+        .mode-header .mode-icon { font-size: 40px; margin-bottom: 10px; display: block; }
+        .mode-header h3 { font-size: 18px; }
+        .mode-body { padding: 25px; }
+        .mode-body ul { list-style: none; }
+        .mode-body ul li { color: #555; padding-left: 22px; position: relative; margin-bottom: 10px; font-size: 14px; line-height: 1.6; }
+        .mode-body ul li::before { content: '✓'; position: absolute; left: 0; color: #0066cc; font-weight: bold; }
+
+        .target-section { margin-bottom: 60px; padding: 60px 0; background: linear-gradient(135deg, #f8f9fa, #e8f0fe); }
+        .target-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .target-card { background: white; border-radius: 10px; padding: 30px 20px; text-align: center; transition: transform 0.3s; border: 2px solid transparent; }
+        .target-card:hover { border-color: #0066cc; transform: translateY(-4px); }
+        .target-icon { font-size: 44px; margin-bottom: 15px; display: block; }
+        .target-card h4 { font-size: 16px; color: #333; margin-bottom: 10px; }
+        .target-card p { font-size: 13px; color: #777; line-height: 1.6; }
+
+        .process-section { margin-bottom: 60px; }
+        .process-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; position: relative; }
+        .step-card { text-align: center; padding: 25px 15px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: relative; transition: transform 0.3s; }
+        .step-card:hover { transform: translateY(-5px); }
+        .step-number { width: 50px; height: 50px; background: linear-gradient(135deg, #0066cc, #0099ff); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; margin: 0 auto 15px; }
+        .step-card h4 { font-size: 15px; color: #333; margin-bottom: 8px; }
+        .step-card p { font-size: 12px; color: #777; line-height: 1.5; }
+
+        .promise-section { margin-bottom: 60px; }
+        .promise-card { background: white; border: 2px solid #e8f0fe; border-radius: 15px; padding: 40px; position: relative; }
+        .promise-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .promise-item { display: flex; gap: 15px; align-items: flex-start; }
+        .promise-check { width: 36px; height: 36px; background: linear-gradient(135deg, #00c853, #00a040); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .promise-text h4 { font-size: 16px; color: #333; margin-bottom: 5px; }
+        .promise-text p { font-size: 13px; color: #777; line-height: 1.6; }
+
+        .apply-section { margin-bottom: 60px; border-radius: 15px; overflow: hidden; position: relative; }
+        .apply-bg { width: 100%; height: 320px; object-fit: cover; display: block; }
+        .apply-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0,51,102,0.9), rgba(0,102,204,0.9)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white; padding: 30px; }
+        .apply-overlay h2 { font-size: 30px; margin-bottom: 15px; }
+        .apply-overlay p { font-size: 16px; opacity: 0.95; margin-bottom: 30px; line-height: 1.8; }
+        .apply-btns { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .apply-btn { display: inline-flex; align-items: center; gap: 8px; background: white; color: #0066cc; padding: 14px 35px; border-radius: 5px; font-size: 16px; font-weight: bold; transition: transform 0.3s; }
+        .apply-btn:hover { transform: translateY(-2px); }
+        .apply-btn.outline { background: transparent; color: white; border: 2px solid white; }
+
+        .footer { background-color: #222; color: white; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        .footer-col h3 { font-size: 18px; margin-bottom: 20px; color: #fff; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; color: #bbb; font-size: 14px; }
+        .footer-col ul li a { color: #bbb; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: #0066cc; }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid #444; color: #888; font-size: 13px; }
+
+        @media (max-width: 992px) {
+            .nav-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-height: calc(100vh - 70px); overflow-y: auto; }
+            .nav-links.active { display: flex; }
+            .nav-links > a, .nav-item > a { padding: 12px 20px; border-bottom: 1px solid #f0f0f0; display: block; }
+            .nav-item { width: 100%; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: #f8f9fa; border-radius: 0; min-width: 100%; }
+            .dropdown-menu a { padding: 10px 35px; font-size: 14px; }
+            .search-box { padding: 12px 20px; width: 100%; }
+            .search-box input { flex: 1; width: auto; }
+            .nav-links a.active::after { display: none; }
+        }
+        @media (max-width: 768px) { .logo { font-size: 13px; letter-spacing: 0; }
+            .page-title { padding: 50px 0; margin-bottom: 40px; }
+            .page-title h1 { font-size: 26px; }
+            .page-title p { font-size: 13px; }
+            .section-title { font-size: 22px; }
+            .section-subtitle { font-size: 13px; padding-left: 20px; }
+            .intro-card { padding: 25px 20px; }
+            .intro-card h2 { font-size: 20px; }
+            .cooperation-advantages, .target-section { padding: 40px 0; }
+            .process-steps { grid-template-columns: repeat(2, 1fr); }
+            .promise-card { padding: 25px 20px; }
+            .apply-bg { height: 380px; }
+            .apply-overlay h2 { font-size: 22px; }
+            .apply-overlay p { font-size: 14px; }
+            .apply-btn { padding: 12px 25px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">征远科技（杭州）有限公司</div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="菜单">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <div class="nav-item">
+                    <a href="solutions.html">解决方案</a>
+                    <div class="dropdown-menu">
+                        <a href="solutions.html#parking">城市道路停车收费</a>
+                        <a href="solutions.html#charging">充电桩车位占用</a>
+                        <a href="solutions.html#control">消控室无人值守</a>
+                        <a href="solutions.html#traffic">智慧交通</a>
+                        <a href="solutions.html#safety">安全驾驶预警</a>
+                        <a href="solutions.html#driverless">低速四轮无人驾驶</a>
+                    </div>
+                </div>
+                <a href="products.html">产品中心</a>
+                <a href="news.html">新闻动态</a>
+                <a href="partners.html" class="active">合作伙伴</a>
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系我们</a>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索产品/新闻">
+                    <button id="search-btn">搜索</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-title">
+        <div class="container">
+            <h1>诚邀合作伙伴</h1>
+            <p>携手新锐力量 · 共创智能化未来</p>
+        </div>
+    </div>
+
+    <section class="intro-section">
+        <div class="container">
+            <div class="intro-card">
+                <span class="intro-badge">🚀 新锐企业诚意招募</span>
+                <h2>致未来的合作伙伴</h2>
+                <p>征远科技是一家成立于<strong>2026年</strong>的科技创新型企业，作为行业新生力量，我们正以开放的姿态、真诚的态度，寻找志同道合的合作伙伴。</p>
+                <p>我们深知，初创企业的成长离不开合作伙伴的支持与信任。我们将以最优惠的合作政策、最灵活的合作模式、最贴心的服务支持，与每一位合作伙伴携手共进。</p>
+                <p>如果您看好工业自动化与物联网行业的未来，如果您希望与一家充满活力的科技企业共同成长，欢迎加入我们！</p>
+                <div class="signature">—— 征远科技团队 敬上</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cooperation-advantages">
+        <div class="container">
+            <h2 class="section-title">为什么选择与我们合作</h2>
+            <p class="section-subtitle">作为新锐科技企业，我们将以最大的诚意和最灵活的方式，为合作伙伴提供有竞争力的支持</p>
+            <div class="advantages-grid">
+                <div class="advantage-card"><span class="advantage-icon">💡</span><h3>技术专注</h3><p>团队深耕工业自动化领域，专注核心技术研发，持续打造高品质智能化产品</p></div>
+                <div class="advantage-card"><span class="advantage-icon">💰</span><h3>优惠政策</h3><p>作为初创企业，我们将为首批合作伙伴提供更具吸引力的合作政策和利润空间</p></div>
+                <div class="advantage-card"><span class="advantage-icon">⚡</span><h3>响应迅速</h3><p>扁平化管理架构，决策链短，合作伙伴的需求能在第一时间得到响应和处理</p></div>
+                <div class="advantage-card"><span class="advantage-icon">🤝</span><h3>共同成长</h3><p>我们相信长期主义，愿意与合作伙伴共同投入、共担风险、共享成长红利</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cooperation-modes">
+        <div class="container">
+            <h2 class="section-title">合作模式</h2>
+            <p class="section-subtitle">我们提供多元化的合作模式，您可根据自身资源和需求，选择最适合的合作方式</p>
+            <div class="modes-grid">
+                <div class="mode-card">
+                    <div class="mode-header"><span class="mode-icon">🏪</span><h3>区域代理合作</h3></div>
+                    <div class="mode-body"><ul><li>独家或非独家区域代理权</li><li>享受出厂价批量采购优惠</li><li>提供市场推广物料支持</li><li>定期产品和销售培训</li><li>专属销售经理对接</li></ul></div>
+                </div>
+                <div class="mode-card">
+                    <div class="mode-header"><span class="mode-icon">🔧</span><h3>项目集成合作</h3></div>
+                    <div class="mode-body"><ul><li>项目级供货合作</li><li>提供方案设计和技术支持</li><li>项目实施全程指导</li><li>售后服务联合保障</li><li>灵活的项目结算方式</li></ul></div>
+                </div>
+                <div class="mode-card">
+                    <div class="mode-header"><span class="mode-icon">💻</span><h3>技术合作</h3></div>
+                    <div class="mode-body"><ul><li>产品OEM/ODM定制开发</li><li>解决方案联合开发</li><li>核心技术授权合作</li><li>共同申请技术专利</li><li>研发资源共享</li></ul></div>
+                </div>
+                <div class="mode-card">
+                    <div class="mode-header"><span class="mode-icon">🌐</span><h3>渠道分销合作</h3></div>
+                    <div class="mode-body"><ul><li>线上线下渠道分销</li><li>电商平台合作运营</li><li>开放分销价格体系</li><li>提供产品宣传素材</li><li>赋能渠道伙伴成长</li></ul></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="target-section">
+        <div class="container">
+            <h2 class="section-title">我们正在寻找</h2>
+            <p class="section-subtitle">我们期待与以下类型的企业和个人建立合作关系，共同开拓市场</p>
+            <div class="target-grid">
+                <div class="target-card"><span class="target-icon">🏢</span><h4>系统集成商</h4><p>智能化系统集成、安防工程、停车场工程承建商</p></div>
+                <div class="target-card"><span class="target-icon">🛒</span><h4>设备经销商</h4><p>安防设备、智能硬件、停车场设备经销渠道商</p></div>
+                <div class="target-card"><span class="target-icon">🏗️</span><h4>地产开发商</h4><p>住宅、商业地产、产业园区智能化解决方案需求方</p></div>
+                <div class="target-card"><span class="target-icon">🏛️</span><h4>物业管理公司</h4><p>住宅小区、写字楼、商业综合体的物业运营管理方</p></div>
+                <div class="target-card"><span class="target-icon">⚡</span><h4>新能源企业</h4><p>充电桩运营、新能源汽车配套、能源管理服务商</p></div>
+                <div class="target-card"><span class="target-icon">🤝</span><h4>行业服务商</h4><p>智慧城市、智慧交通、工业自动化领域的服务提供商</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title">合作流程</h2>
+            <p class="section-subtitle">简单清晰的合作流程，让我们的合作高效顺畅</p>
+            <div class="process-steps">
+                <div class="step-card"><div class="step-number">1</div><h4>初步沟通</h4><p>通过电话或邮件了解合作意向</p></div>
+                <div class="step-card"><div class="step-number">2</div><h4>需求对接</h4><p>明确合作模式与业务需求</p></div>
+                <div class="step-card"><div class="step-number">3</div><h4>方案制定</h4><p>定制专属的合作方案</p></div>
+                <div class="step-card"><div class="step-number">4</div><h4>签订协议</h4><p>双方确认条款并签署合同</p></div>
+                <div class="step-card"><div class="step-number">5</div><h4>长期合作</h4><p>启动合作并持续优化</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="promise-section">
+        <div class="container">
+            <h2 class="section-title">我们的承诺</h2>
+            <div class="promise-card">
+                <div class="promise-list">
+                    <div class="promise-item"><div class="promise-check">✓</div><div class="promise-text"><h4>产品质量保障</h4><p>每一件出厂产品都经过严格质检，提供完善的质保服务</p></div></div>
+                    <div class="promise-item"><div class="promise-check">✓</div><div class="promise-text"><h4>价格政策透明</h4><p>合作政策清晰透明，无隐性费用，让您放心合作</p></div></div>
+                    <div class="promise-item"><div class="promise-check">✓</div><div class="promise-text"><h4>技术支持到位</h4><p>提供专业培训和7×24小时技术支持，解决您的后顾之忧</p></div></div>
+                    <div class="promise-item"><div class="promise-check">✓</div><div class="promise-text"><h4>市场保护机制</h4><p>建立完善的区域保护和价格管理体系，维护合作伙伴利益</p></div></div>
+                    <div class="promise-item"><div class="promise-check">✓</div><div class="promise-text"><h4>持续产品迭代</h4><p>不断推出新产品和升级方案，保持合作伙伴的市场竞争力</p></div></div>
+                    <div class="promise-item"><div class="promise-check">✓</div><div class="promise-text"><h4>长期合作共赢</h4><p>以诚信为本，注重长期合作，共同成长共享发展成果</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="apply-section">
+            <img class="apply-bg" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=320&fit=crop" alt="合作申请">
+            <div class="apply-overlay">
+                <h2>🤝 期待与您携手同行</h2>
+                <p>无论您选择哪种合作模式，我们都将以最大的诚意和专业的态度<br>与您共同开创智能化产业的美好未来</p>
+                <div class="apply-btns">
+                    <a href="contact.html" class="apply-btn">📞 立即申请合作</a>
+                    <a href="tel:18457985505" class="apply-btn outline">☎️ 电话咨询</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h3>关于我们</h3><ul><li><a href="about.html">公司简介</a></li><li><a href="about.html#history">发展规划</a></li><li><a href="about.html#culture">企业文化</a></li></ul></div>
+                <div class="footer-col"><h3>解决方案</h3><ul><li><a href="solutions.html#parking">城市道路停车收费</a></li><li><a href="solutions.html#charging">充电桩车位占用</a></li><li><a href="solutions.html#control">消控室无人值守</a></li></ul></div>
+                <div class="footer-col"><h3>联系我们</h3><ul><li>📞 19700722462</li><li>✉️ 941691983@qq.com</li><li>📍 浙江省杭州市西湖区西园四路创美华彩国际5幢2301</li></ul></div>
+            </div>
+            <div class="copyright"><p>© 2026 征远科技（杭州）有限公司 版权所有</p><p style="margin-top:8px;"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#888;text-decoration:none;"><a href="https://beian.miit.gov.cn" target="_blank" style="color: inherit; text-decoration: none;">浙ICP备2026040590号-1</a></a></p></div>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        const searchBtn = document.getElementById('search-btn');
+        const searchInput = document.getElementById('search-input');
+        searchBtn.addEventListener('click', () => {
+            const keyword = searchInput.value.trim();
+            if (keyword) window.location.href = `search.html?q=${encodeURIComponent(keyword)}`;
+        });
+        searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchBtn.click(); });
+    </script>
+<script src="/js/protect.js"></script>
+</body>
+</html>

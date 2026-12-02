@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /js/
+Disallow: /images/products/*.psd$
+Disallow: /*.log$
+
+Sitemap: https://www.zhengyuancontrol.com/sitemap.xml

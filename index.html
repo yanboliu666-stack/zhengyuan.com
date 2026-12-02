@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="征远科技（杭州）有限公司，成立于2026年的工业自动化创新企业，专注智能地锁、物联网控制、智慧停车等领域。">
+    <meta name="keywords" content="征远科技,智能地锁,工业控制器,物联网网关,智慧停车,工业自动化,初创科技公司">
+    <title>征远科技（杭州）有限公司 - 专注工业自动化控制创新</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title { font-size: 32px; text-align: center; margin-bottom: 50px; color: #333; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background-color: #0066cc; }
+        .section-subtitle { text-align: center; color: #888; font-size: 15px; margin-top: -30px; margin-bottom: 50px; line-height: 1.7; }
+
+        /* 导航栏 */
+        .navbar { background-color: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 17px; font-weight: bold; color: #0066cc; white-space: nowrap; letter-spacing: 0.5px; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-item { position: relative; }
+        .nav-links a { color: #333; font-size: 15px; padding: 5px 0; position: relative; transition: color 0.3s; white-space: nowrap; }
+        .nav-links a:hover { color: #0066cc; }
+        .nav-links a.active { color: #0066cc; }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background-color: #0066cc; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 5px; min-width: 220px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1001; }
+        .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu a { display: block; padding: 12px 20px; color: #333; transition: all 0.3s; white-space: nowrap; }
+        .dropdown-menu a:hover { background-color: #f8f9fa; color: #0066cc; }
+        .search-box { display: flex; align-items: center; gap: 5px; }
+        .search-box input { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; width: 160px; }
+        .search-box button { padding: 6px 12px; background-color: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+
+        /* 汉堡菜单按钮 - 默认隐藏 */
+        .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 5px; flex-direction: column; gap: 5px; }
+        .menu-toggle span { display: block; width: 26px; height: 3px; background: #0066cc; border-radius: 2px; transition: all 0.3s; }
+        .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        /* 轮播Banner */
+        .banner { position: relative; height: 500px; overflow: hidden; }
+        .banner-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out; }
+        .banner-slide.active { opacity: 1; }
+        .banner-slide img { width: 100%; height: 100%; object-fit: cover; }
+        .banner-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0,51,102,0.75) 0%, rgba(0,102,204,0.45) 100%); }
+        .banner-content { position: absolute; top: 50%; left: 15%; transform: translateY(-50%); color: white; z-index: 10; max-width: 600px; padding-right: 20px; }
+        .banner-badge { display: inline-block; background: linear-gradient(135deg, #ff6b35, #f7931e); padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(255,107,53,0.3); }
+        .banner-content h1 { font-size: 42px; margin-bottom: 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); line-height: 1.3; }
+        .banner-content p { font-size: 18px; margin-bottom: 30px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); opacity: 0.95; line-height: 1.6; }
+        .banner-btns { display: flex; gap: 15px; flex-wrap: wrap; }
+        .banner-btn { display: inline-block; background-color: white; color: #0066cc; padding: 12px 30px; border-radius: 5px; font-size: 16px; font-weight: bold; transition: transform 0.3s; }
+        .banner-btn:hover { transform: translateY(-2px); }
+        .banner-btn.outline { background: transparent; color: white; border: 2px solid white; }
+        .banner-indicators { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+        .indicator { width: 40px; height: 3px; background-color: rgba(255,255,255,0.5); cursor: pointer; transition: background-color 0.3s; }
+        .indicator.active { background-color: white; }
+
+        /* 数据统计栏 */
+        .stats-bar { background: linear-gradient(135deg, #0066cc, #003d7a); padding: 40px 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+        .stat-item { color: white; padding: 0 15px; border-right: 1px solid rgba(255,255,255,0.15); }
+        .stat-item:last-child { border-right: none; }
+        .stat-icon { font-size: 32px; display: block; margin-bottom: 8px; }
+        .stat-number { font-size: 32px; font-weight: bold; display: block; line-height: 1.2; }
+        .stat-label { font-size: 13px; opacity: 0.9; margin-top: 6px; }
+
+        /* 关于我们简介 */
+        .about-preview { padding: 80px 0; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-content .badge { display: inline-block; background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 5px 15px; border-radius: 15px; font-size: 12px; font-weight: bold; margin-bottom: 15px; }
+        .about-content h2 { font-size: 32px; color: #222; margin-bottom: 20px; line-height: 1.4; }
+        .about-content p { color: #666; line-height: 1.9; margin-bottom: 15px; font-size: 15px; }
+        .about-content strong { color: #0066cc; }
+        .about-content .more-link { display: inline-block; margin-top: 20px; color: #0066cc; font-weight: bold; font-size: 15px; }
+        .about-img { border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 380px; background: #f0f0f0; }
+        .about-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* 服务板块 */
+        .services { padding: 80px 0; background-color: #f8f9fa; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card { background-color: white; padding: 40px 30px; border-radius: 10px; text-align: center; transition: box-shadow 0.3s, transform 0.3s; border-top: 3px solid transparent; }
+        .service-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.1); transform: translateY(-5px); border-top-color: #0066cc; }
+        .service-icon { font-size: 48px; margin-bottom: 20px; display: block; }
+        .service-card h3 { font-size: 20px; margin-bottom: 15px; color: #0066cc; }
+        .service-card p { color: #666; line-height: 1.7; }
+
+        /* 解决方案 */
+        .solutions-preview { padding: 80px 0; }
+        .solutions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .solution-card { padding: 35px 25px; text-align: center; border-radius: 10px; color: white; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+        .solution-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.18); }
+        .sol-1 { background: linear-gradient(135deg, #2c3e50, #34495e); }
+        .sol-2 { background: linear-gradient(135deg, #34495e, #3d566e); }
+        .sol-3 { background: linear-gradient(135deg, #3d566e, #455d75); }
+        .sol-4 { background: linear-gradient(135deg, #455d75, #4d6685); }
+        .sol-5 { background: linear-gradient(135deg, #2c3e50, #3d566e); }
+        .sol-6 { background: linear-gradient(135deg, #1e2a38, #2c3e50); }
+        .solution-card .sol-icon { font-size: 42px; display: block; margin-bottom: 14px; opacity: 0.95; }
+        .solution-card h3 { font-size: 17px; margin-bottom: 10px; font-weight: bold; }
+        .solution-card p { font-size: 13px; opacity: 0.85; line-height: 1.6; }
+
+        /* 核心产品 */
+        .products-preview { padding: 80px 0; background-color: #f8f9fa; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
+        .product-card { background-color: white; border-radius: 10px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; position: relative; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .product-tag { position: absolute; top: 10px; right: 10px; background: #ff6b35; color: white; padding: 4px 12px; border-radius: 15px; font-size: 11px; font-weight: bold; z-index: 2; }
+        .product-img { height: 180px; overflow: hidden; background: linear-gradient(135deg, #e8eef7, #d5e0ed); display: flex; align-items: center; justify-content: center; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .product-img .fallback-icon { font-size: 70px; display: none; color: #4a6580; }
+        .product-info { padding: 20px; }
+        .product-info h3 { font-size: 18px; margin-bottom: 10px; color: #333; }
+        .product-info p { color: #666; font-size: 14px; line-height: 1.5; margin-bottom: 15px; }
+        .product-btn { color: #0066cc; font-size: 14px; font-weight: bold; }
+        .more-btn { text-align: center; margin-top: 40px; }
+        .more-btn a { display: inline-block; border: 2px solid #0066cc; color: #0066cc; padding: 10px 30px; border-radius: 5px; font-weight: bold; transition: all 0.3s; }
+        .more-btn a:hover { background-color: #0066cc; color: white; }
+
+        /* CTA区块 */
+        .cta-section { background: linear-gradient(135deg, #003d7a, #0066cc); padding: 70px 0; }
+        .cta-content { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: center; color: white; }
+        .cta-content h2 { font-size: 28px; margin-bottom: 12px; }
+        .cta-content p { font-size: 16px; opacity: 0.9; line-height: 1.7; }
+        .cta-actions { text-align: right; }
+        .cta-btn { display: inline-block; background: white; color: #0066cc; padding: 14px 35px; border-radius: 5px; font-size: 15px; font-weight: bold; transition: transform 0.3s; margin-left: 10px; }
+        .cta-btn:hover { transform: translateY(-2px); }
+        .cta-btn.outline { background: transparent; color: white; border: 2px solid white; }
+
+        /* 页脚 */
+        .footer { background-color: #222; color: white; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        .footer-col h3 { font-size: 18px; margin-bottom: 20px; color: #fff; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; color: #bbb; font-size: 14px; line-height: 1.6; }
+        .footer-col ul li a { color: #bbb; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: #0066cc; }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid #444; color: #888; font-size: 13px; }
+
+        /* ===== 移动端响应式 ===== */
+        @media (max-width: 992px) {
+            .menu-toggle { display: flex; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; padding: 20px; gap: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); align-items: stretch; }
+            .nav-links.active { display: flex; }
+            .nav-links a { padding: 12px 15px; border-bottom: 1px solid #eee; font-size: 16px; }
+            .nav-links a.active::after { display: none; }
+            .nav-item { width: 100%; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; min-width: auto; background: #f8f9fa; border-radius: 0; padding-left: 20px; margin-top: 5px; display: none; }
+            .nav-item.open .dropdown-menu { display: block; }
+            .dropdown-menu a { padding: 10px 15px; font-size: 14px; }
+            .search-box { width: 100%; margin-top: 15px; }
+            .search-box input { flex: 1; width: auto; }
+        }
+
+        @media (max-width: 768px) { .logo { font-size: 13px; letter-spacing: 0; }
+            .container { padding: 0 15px; }
+            .section-title { font-size: 24px; }
+            .section-subtitle { font-size: 14px; margin-top: -25px; margin-bottom: 35px; padding: 0 10px; }
+            .banner { height: 400px; }
+            .banner-content { left: 5%; right: 5%; transform: translateY(-50%); max-width: 90%; padding-right: 0; }
+            .banner-content h1 { font-size: 26px; line-height: 1.4; }
+            .banner-content p { font-size: 14px; margin-bottom: 20px; }
+            .banner-badge { font-size: 12px; padding: 5px 14px; }
+            .banner-btn { padding: 10px 22px; font-size: 14px; }
+            .stats-bar { padding: 25px 0; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 25px 10px; }
+            .stat-item { border-right: none; padding: 0 5px; }
+            .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.15); }
+            .stat-icon { font-size: 26px; }
+            .stat-number { font-size: 24px; }
+            .stat-label { font-size: 12px; }
+            .about-preview { padding: 50px 0; }
+            .about-grid { grid-template-columns: 1fr; gap: 30px; }
+            .about-content h2 { font-size: 22px; }
+            .about-img { height: 220px; }
+            .services { padding: 50px 0; }
+            .services-grid { grid-template-columns: 1fr; gap: 20px; }
+            .service-card { padding: 30px 20px; }
+            .solutions-preview { padding: 50px 0; }
+            .solutions-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .solution-card { padding: 22px 15px; }
+            .solution-card .sol-icon { font-size: 34px; margin-bottom: 10px; }
+            .solution-card h3 { font-size: 14px; margin-bottom: 6px; }
+            .solution-card p { font-size: 11px; line-height: 1.4; }
+            .products-preview { padding: 50px 0; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .product-img { height: 130px; }
+            .product-info { padding: 14px; }
+            .product-info h3 { font-size: 14px; }
+            .product-info p { font-size: 12px; line-height: 1.5; }
+            .cta-section { padding: 45px 0; }
+            .cta-content { grid-template-columns: 1fr; text-align: center; gap: 25px; }
+            .cta-actions { text-align: center; }
+            .cta-content h2 { font-size: 22px; }
+            .cta-content p { font-size: 14px; }
+            .cta-btn { padding: 11px 25px; font-size: 14px; margin: 5px; display: inline-block; }
+            .footer { padding: 35px 0 20px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 25px; }
+            .footer-col h3 { font-size: 16px; margin-bottom: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: 20px; }
+            .banner-content h1 { font-size: 22px; }
+            .solutions-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">征远科技（杭州）有限公司</div>
+            <button class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="active">首页</a>
+                <div class="nav-item">
+                    <a href="solutions.html">解决方案</a>
+                    <div class="dropdown-menu">
+                        <a href="solutions.html#parking">城市道路停车收费</a>
+                        <a href="solutions.html#charging">充电桩车位占用</a>
+                        <a href="solutions.html#control">消控室无人值守</a>
+                        <a href="solutions.html#traffic">智慧交通</a>
+                        <a href="solutions.html#safety">安全驾驶预警</a>
+                        <a href="solutions.html#driverless">低速四轮无人驾驶</a>
+                    </div>
+                </div>
+                <a href="products.html">产品中心</a>
+                <a href="news.html">新闻动态</a>
+                <a href="partners.html">合作伙伴</a>
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系我们</a>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索产品/新闻">
+                    <button id="search-btn">搜索</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="banner">
+        <div class="banner-slide active">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&h=500&fit=crop" alt="工业自动化创新">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <span class="banner-badge">🚀 新锐科技企业</span>
+                <h1>征远科技（杭州）有限公司</h1>
+                <p>专注工业自动化控制 · 以创新驱动智能化未来</p>
+                <div class="banner-btns">
+                    <a href="about.html" class="banner-btn">了解我们</a>
+                    <a href="contact.html" class="banner-btn outline">立即咨询</a>
+                </div>
+            </div>
+        </div>
+        <div class="banner-slide">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1920&h=500&fit=crop" alt="智能科技">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <span class="banner-badge">💡 自主研发</span>
+                <h1>智能地锁产品研发中</h1>
+                <p>聚焦核心技术 · 打造高品质智能化停车管理产品</p>
+                <div class="banner-btns">
+                    <a href="solutions.html" class="banner-btn">查看方案</a>
+                </div>
+            </div>
+        </div>
+        <div class="banner-slide">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&h=500&fit=crop" alt="物联网系统">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <span class="banner-badge">🌐 物联网赋能</span>
+                <h1>多元化解决方案布局</h1>
+                <p>覆盖智慧停车、智慧交通、消防安全等6大领域</p>
+                <div class="banner-btns">
+                    <a href="solutions.html" class="banner-btn">了解更多</a>
+                </div>
+            </div>
+        </div>
+        <div class="banner-indicators">
+            <div class="indicator active" data-index="0"></div>
+            <div class="indicator" data-index="1"></div>
+            <div class="indicator" data-index="2"></div>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item"><span class="stat-icon">🚀</span><span class="stat-number">2026</span><span class="stat-label">公司成立年份</span></div>
+                <div class="stat-item"><span class="stat-icon">💡</span><span class="stat-number">100%</span><span class="stat-label">自主研发投入</span></div>
+                <div class="stat-item"><span class="stat-icon">🎯</span><span class="stat-number">6+</span><span class="stat-label">行业解决方案</span></div>
+                <div class="stat-item"><span class="stat-icon">⚡</span><span class="stat-number">7×24</span><span class="stat-label">技术服务响应</span></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="about-preview">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="badge">🚀 新锐科技企业</span>
+                    <h2>认识征远科技<br>一家充满创新活力的新锐企业</h2>
+                    <p><strong>征远科技（杭州）有限公司</strong>成立于2026年5月，是一家专注于工业自动化控制领域的科技创新型企业，总部位于浙江省杭州市。</p>
+                    <p>作为行业新生力量，我们汇聚了一支拥有丰富经验的核心团队，专注于<strong>智能地锁、工业控制器、物联网网关</strong>等产品的研发与解决方案输出。</p>
+                    <p>虽然我们刚刚起步，但对技术的执着、对品质的追求从未改变。我们正以扎实的脚步，向着成为优秀的工业自动化解决方案提供商而努力。</p>
+                    <a href="about.html" class="more-link">了解更多关于我们 →</a>
+                </div>
+                <div class="about-img">
+                    <img src="/images/about/about-office.jpg" alt="征远科技办公环境">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">我们的服务</h2>
+            <p class="section-subtitle">为客户提供从方案设计到产品落地的全流程智能化服务</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">🔧</span>
+                    <h3>智能控制解决方案</h3>
+                    <p>聚焦工业自动化、智能地锁、物联网系统等领域，提供贴合行业场景的智能化解决方案</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🏭</span>
+                    <h3>产品研发设计</h3>
+                    <p>自主研发各类智能控制设备，严格把控产品品质，致力打造稳定可靠的高品质产品</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🛠️</span>
+                    <h3>全程技术支持</h3>
+                    <p>专业技术服务团队，快速响应客户需求，提供从售前咨询到售后维护的全方位支持</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solutions-preview">
+        <div class="container">
+            <h2 class="section-title">六大解决方案</h2>
+            <p class="section-subtitle">覆盖智慧停车、智慧交通、消防安全等多个细分领域</p>
+            <div class="solutions-grid">
+                <a href="solutions.html#parking" class="solution-card sol-1">
+                    <span class="sol-icon">🚗</span><h3>城市道路停车收费</h3><p>智能化无人值守停车管理</p>
+                </a>
+                <a href="solutions.html#charging" class="solution-card sol-2">
+                    <span class="sol-icon">⚡</span><h3>充电桩车位管理</h3><p>防占用 · 提效率</p>
+                </a>
+                <a href="solutions.html#control" class="solution-card sol-3">
+                    <span class="sol-icon">🔥</span><h3>消控室无人值守</h3><p>AI智能识别火情</p>
+                </a>
+                <a href="solutions.html#traffic" class="solution-card sol-4">
+                    <span class="sol-icon">🚦</span><h3>智慧交通</h3><p>路口管控与流量优化</p>
+                </a>
+                <a href="solutions.html#safety" class="solution-card sol-5">
+                    <span class="sol-icon">🛡️</span><h3>安全驾驶预警</h3><p>实时监测降低事故率</p>
+                </a>
+                <a href="solutions.html#driverless" class="solution-card sol-6">
+                    <span class="sol-icon">🤖</span><h3>低速无人驾驶</h3><p>园区景区智能接驳</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-preview">
+        <div class="container">
+            <h2 class="section-title">产品规划</h2>
+            <p class="section-subtitle">围绕智能控制核心领域，打造多元化产品矩阵</p>
+            <div class="products-grid">
+                <div class="product-card">
+                    <span class="product-tag">研发中</span>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&h=300&fit=crop" alt="智能地锁" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="fallback-icon">🔒</span></div>
+                    <div class="product-info">
+                        <h3>智能地锁系列</h3>
+                        <p>多种型号智能地锁，支持远程控制、自动感应，适用于停车场等场景</p>
+                        <a href="products.html?cat=dl" class="product-btn">查看详情 →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="product-tag">研发中</span>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400&h=300&fit=crop" alt="工业控制器" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="fallback-icon">⚙️</span></div>
+                    <div class="product-info">
+                        <h3>工业控制器</h3>
+                        <p>高性能工业控制器，稳定可靠，广泛应用于自动化生产线等领域</p>
+                        <a href="products.html?cat=ct" class="product-btn">查看详情 →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="product-tag">规划中</span>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop" alt="物联网网关" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="fallback-icon">📡</span></div>
+                    <div class="product-info">
+                        <h3>物联网网关</h3>
+                        <p>工业级物联网网关，支持多种协议转换，实现设备互联互通</p>
+                        <a href="products.html?cat=gw" class="product-btn">查看详情 →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <span class="product-tag">规划中</span>
+                    <div class="product-img"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=300&fit=crop" alt="智能传感器" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="fallback-icon">📊</span></div>
+                    <div class="product-info">
+                        <h3>智能传感器</h3>
+                        <p>高精度智能传感器，实时采集环境数据，为智能化决策提供数据支撑</p>
+                        <a href="products.html?cat=ss" class="product-btn">查看详情 →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="more-btn"><a href="products.html">查看全部产品</a></div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <div>
+                    <h2>🤝 期待与您建立联系</h2>
+                    <p>无论您是寻找合作的客户，还是希望加入我们的人才<br>征远科技都欢迎与您深度交流</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="contact.html" class="cta-btn">📞 联系我们</a>
+                    <a href="partners.html" class="cta-btn outline">合作伙伴</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h3>关于我们</h3><ul><li><a href="about.html">公司简介</a></li><li><a href="about.html#history">发展规划</a></li><li><a href="about.html#culture">企业文化</a></li></ul></div>
+                <div class="footer-col"><h3>解决方案</h3><ul><li><a href="solutions.html#parking">城市道路停车收费</a></li><li><a href="solutions.html#charging">充电桩车位占用</a></li><li><a href="solutions.html#control">消控室无人值守</a></li></ul></div>
+                <div class="footer-col"><h3>联系我们</h3><ul><li>📞 19700722462</li><li>✉️ 941691983@qq.com</li><li>📍 浙江省杭州市西湖区西园四路创美华彩国际5幢2301</li></ul></div>
+            </div>
+            <div class="copyright"><p>© 2026 征远科技（杭州）有限公司 版权所有</p><p style="margin-top:8px;"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#888;text-decoration:none;"><a href="https://beian.miit.gov.cn" target="_blank" style="color: inherit; text-decoration: none;">浙ICP备2026040590号-1</a></a></p></div>
+        </div>
+    </footer>
+
+    <script>
+        // 汉堡菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        // 移动端下拉菜单
+        document.querySelectorAll('.nav-item > a').forEach(a => {
+            a.addEventListener('click', (e) => {
+                if (window.innerWidth <= 992) {
+                    e.preventDefault();
+                    a.parentElement.classList.toggle('open');
+                }
+            });
+        });
+
+        // 轮播
+        const slides = document.querySelectorAll('.banner-slide');
+        const indicators = document.querySelectorAll('.indicator');
+        let currentSlide = 0;
+        let autoPlay;
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            indicators.forEach(i => i.classList.remove('active'));
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            currentSlide = index;
+        }
+        function startAutoPlay() {
+            autoPlay = setInterval(() => { showSlide((currentSlide + 1) % slides.length); }, 5000);
+        }
+        indicators.forEach((ind, i) => {
+            ind.addEventListener('click', () => { clearInterval(autoPlay); showSlide(i); startAutoPlay(); });
+        });
+        startAutoPlay();
+
+        // 搜索
+        const searchBtn = document.getElementById('search-btn');
+        const searchInput = document.getElementById('search-input');
+        searchBtn.addEventListener('click', () => {
+            const k = searchInput.value.trim();
+            if (k) window.location.href = `search.html?q=${encodeURIComponent(k)}`;
+        });
+        searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchBtn.click(); });
+    </script>
+<script src="/js/protect.js"></script>
+</body>
+</html>

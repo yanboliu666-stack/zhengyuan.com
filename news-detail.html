@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="征远科技新闻详情，了解公司最新里程碑、团队建设、产品研发与行业资讯。">
+    <meta name="keywords" content="征远科技新闻,公司动态,初创公司,工业自动化">
+    <title>新闻详情 - 征远科技（杭州）有限公司</title>
+    <style>
+        * { margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif; }
+        a { text-decoration:none;color:inherit; }
+        body { overflow-x:hidden; }
+        .container { max-width:1200px;margin:0 auto;padding:0 20px; }
+        .page-title { background:linear-gradient(135deg,rgba(0,51,102,0.85),rgba(0,102,204,0.85)),url('https://images.unsplash.com/photo-1504711434969-e33886168d4c?w=1920&h=400&fit=crop') center/cover;padding:60px 0;text-align:center;margin-bottom:40px; }
+        .page-title h1 { font-size:36px;color:white; }
+        .page-title p { color:rgba(255,255,255,0.9);margin-top:10px;font-size:16px; }
+        .navbar { background-color:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:1000; }
+        .nav-container { max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:15px 20px; }
+        .logo { font-size:17px;font-weight:bold;color:#0066cc;white-space:nowrap;letter-spacing:0.5px; }
+        .nav-toggle { display:none;background:none;border:none;font-size:28px;color:#0066cc;cursor:pointer;padding:5px 10px; }
+        .nav-links { display:flex;gap:30px;align-items:center; }
+        .nav-item { position:relative; }
+        .nav-links a { color:#333;font-size:15px;padding:5px 0;position:relative;transition:color 0.3s; }
+        .nav-links a:hover { color:#0066cc; }
+        .nav-links a.active { color:#0066cc; }
+        .nav-links a.active::after { content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background-color:#0066cc; }
+        .dropdown-menu { position:absolute;top:100%;left:0;background-color:white;box-shadow:0 5px 15px rgba(0,0,0,0.1);border-radius:5px;min-width:220px;opacity:0;visibility:hidden;transform:translateY(10px);transition:all 0.3s ease;z-index:1001; }
+        .nav-item:hover .dropdown-menu { opacity:1;visibility:visible;transform:translateY(0); }
+        .dropdown-menu a { display:block;padding:12px 20px;color:#333;transition:all 0.3s; }
+        .dropdown-menu a:hover { background-color:#f8f9fa;color:#0066cc; }
+        .search-box { display:flex;align-items:center;gap:5px; }
+        .search-box input { padding:6px 10px;border:1px solid #ddd;border-radius:4px;font-size:14px;width:160px; }
+        .search-box button { padding:6px 12px;background-color:#0066cc;color:white;border:none;border-radius:4px;cursor:pointer;font-size:14px; }
+
+        .breadcrumb { margin-bottom:30px;font-size:14px;color:#999; }
+        .breadcrumb a { color:#0066cc; }
+        .breadcrumb a:hover { text-decoration:underline; }
+        .breadcrumb span { margin:0 8px; }
+        .news-layout { display:grid;grid-template-columns:1fr 300px;gap:40px;margin-bottom:60px; }
+        .news-header { margin-bottom:30px;padding-bottom:20px;border-bottom:2px solid #eee; }
+        .news-header h1 { font-size:28px;color:#222;line-height:1.5;margin-bottom:15px; }
+        .news-meta-bar { display:flex;gap:20px;align-items:center;flex-wrap:wrap; }
+        .news-date { color:#999;font-size:14px; }
+        .news-tag-inline { background:#e8f0fe;color:#0066cc;padding:3px 12px;border-radius:12px;font-size:12px; }
+        .news-tag-inline.milestone { background:#fff3e0;color:#ff6b35; }
+        .news-tag-inline.team { background:#e8f5e9;color:#2e7d32; }
+        .news-tag-inline.product { background:#e3f2fd;color:#1565c0; }
+        .news-tag-inline.industry { background:#f3e5f5;color:#6a1b9a; }
+        .news-tag-inline.plan { background:#fce4ec;color:#c62828; }
+        .news-cover { width:100%;height:320px;border-radius:10px;overflow:hidden;margin-bottom:30px;box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+        .news-cover img { width:100%;height:100%;object-fit:cover; }
+        .news-body { color:#444;line-height:1.9;font-size:15px; }
+        .news-body p { margin-bottom:20px; }
+        .news-body h3 { font-size:18px;color:#222;margin:25px 0 15px;padding-left:12px;border-left:3px solid #0066cc; }
+        .news-body ul { list-style:none;margin-bottom:20px; }
+        .news-body ul li { padding-left:20px;position:relative;margin-bottom:8px;color:#555; }
+        .news-body ul li::before { content:'▶';position:absolute;left:0;color:#0066cc;font-size:10px;top:4px; }
+        .news-body blockquote { background:#f8f9fa;border-left:4px solid #0066cc;padding:15px 20px;margin:20px 0;color:#555;font-style:italic; }
+        .news-bottom { margin-top:30px;padding-top:20px;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px; }
+        .back-link { display:inline-flex;align-items:center;gap:5px;color:#0066cc;font-size:14px;border:1px solid #0066cc;padding:8px 18px;border-radius:5px;transition:all 0.3s; }
+        .back-link:hover { background:#0066cc;color:white; }
+
+        .sidebar-card { background:#f8f9fa;border-radius:10px;padding:20px;margin-bottom:25px; }
+        .sidebar-card h3 { font-size:16px;color:#333;margin-bottom:15px;padding-bottom:10px;border-bottom:2px solid #0066cc; }
+        .related-item { display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee; }
+        .related-item:last-child { border-bottom:none;padding-bottom:0; }
+        .related-thumb { width:70px;height:55px;border-radius:5px;overflow:hidden;flex-shrink:0; }
+        .related-thumb img { width:100%;height:100%;object-fit:cover; }
+        .related-text h4 { font-size:13px;color:#333;line-height:1.5;margin-bottom:4px;transition:color 0.3s; }
+        .related-text h4:hover { color:#0066cc; }
+        .related-text span { font-size:12px;color:#999; }
+        .contact-card { background:linear-gradient(135deg,#003d7a,#0066cc);border-radius:10px;padding:25px;color:white;text-align:center; }
+        .contact-card h3 { font-size:16px;margin-bottom:12px; }
+        .contact-card p { font-size:13px;opacity:0.9;margin-bottom:15px;line-height:1.6; }
+        .contact-card a { display:inline-block;background:white;color:#0066cc;padding:9px 22px;border-radius:5px;font-size:14px;font-weight:bold;transition:transform 0.3s; }
+        .contact-card a:hover { transform:translateY(-2px); }
+
+        .footer { background-color:#222;color:white;padding:50px 0 20px; }
+        .footer-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;margin-bottom:30px; }
+        .footer-col h3 { font-size:18px;margin-bottom:20px; }
+        .footer-col ul { list-style:none; }
+        .footer-col ul li { margin-bottom:10px;color:#bbb;font-size:14px; }
+        .footer-col ul li a { color:#bbb;transition:color 0.3s; }
+        .footer-col ul li a:hover { color:#0066cc; }
+        .copyright { text-align:center;padding-top:20px;border-top:1px solid #444;color:#888;font-size:13px; }
+
+        @media (max-width: 992px) {
+            .nav-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-height: calc(100vh - 70px); overflow-y: auto; }
+            .nav-links.active { display: flex; }
+            .nav-links > a, .nav-item > a { padding: 12px 20px; border-bottom: 1px solid #f0f0f0; display: block; }
+            .nav-item { width: 100%; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: #f8f9fa; border-radius: 0; min-width: 100%; }
+            .dropdown-menu a { padding: 10px 35px; font-size: 14px; }
+            .search-box { padding: 12px 20px; width: 100%; }
+            .search-box input { flex: 1; width: auto; }
+            .nav-links a.active::after { display: none; }
+        }
+        @media (max-width:768px) { .logo { font-size:13px;letter-spacing:0; }
+            .page-title { padding:40px 0; margin-bottom:25px; }
+            .page-title h1 { font-size:24px; }
+            .page-title p { font-size:13px; }
+            .news-layout { grid-template-columns:1fr; gap:30px; }
+            .news-header h1 { font-size:20px; }
+            .news-cover { height:200px; }
+            .news-body { font-size:14px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">征远科技（杭州）有限公司</div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="菜单">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <div class="nav-item">
+                    <a href="solutions.html">解决方案</a>
+                    <div class="dropdown-menu">
+                        <a href="solutions.html#parking">城市道路停车收费</a>
+                        <a href="solutions.html#charging">充电桩车位占用</a>
+                        <a href="solutions.html#control">消控室无人值守</a>
+                        <a href="solutions.html#traffic">智慧交通</a>
+                        <a href="solutions.html#safety">安全驾驶预警</a>
+                        <a href="solutions.html#driverless">低速四轮无人驾驶</a>
+                    </div>
+                </div>
+                <a href="products.html">产品中心</a>
+                <a href="news.html" class="active">新闻动态</a>
+                <a href="partners.html">合作伙伴</a>
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系我们</a>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索产品/新闻">
+                    <button id="search-btn">搜索</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-title">
+        <div class="container">
+            <h1>新闻动态</h1>
+            <p>记录征远科技每一步成长 · 见证我们的奋斗历程</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="breadcrumb"><a href="index.html">首页</a><span>›</span><a href="news.html">新闻动态</a><span>›</span><span id="breadcrumb-title">新闻详情</span></div>
+        <div class="news-layout">
+            <div class="news-main">
+                <div class="news-header">
+                    <h1 id="news-title">新闻标题</h1>
+                    <div class="news-meta-bar">
+                        <span class="news-date" id="news-date">📅 2026-05-21</span>
+                        <span class="news-tag-inline" id="news-tag">公司新闻</span>
+                    </div>
+                </div>
+                <div class="news-cover"><img id="news-cover-img" src="" alt="新闻配图"></div>
+                <div class="news-body" id="news-content"></div>
+                <div class="news-bottom"><a href="news.html" class="back-link">← 返回新闻列表</a></div>
+            </div>
+            <div class="news-sidebar">
+                <div class="sidebar-card"><h3>相关新闻</h3><div id="related-news-list"></div></div>
+                <div class="contact-card">
+                    <h3>需要了解更多？</h3>
+                    <p>我们的专业团队随时为您解答</p>
+                    <a href="contact.html">立即联系我们</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h3>关于我们</h3><ul><li><a href="about.html">公司简介</a></li><li><a href="about.html#history">发展规划</a></li><li><a href="about.html#culture">企业文化</a></li></ul></div>
+                <div class="footer-col"><h3>解决方案</h3><ul><li><a href="solutions.html#parking">城市道路停车收费</a></li><li><a href="solutions.html#charging">充电桩车位占用</a></li><li><a href="solutions.html#control">消控室无人值守</a></li></ul></div>
+                <div class="footer-col"><h3>联系我们</h3><ul><li>📞 19700722462</li><li>✉️ 941691983@qq.com</li><li>📍 浙江省杭州市西湖区西园四路创美华彩国际5幢2301</li></ul></div>
+            </div>
+            <div class="copyright"><p>© 2026 征远科技（杭州）有限公司 版权所有</p><p style="margin-top:8px;"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#888;text-decoration:none;"><a href="https://beian.miit.gov.cn" target="_blank" style="color: inherit; text-decoration: none;">浙ICP备2026040590号-1</a></a></p></div>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        const newsData = {
+            1: {title:"征远科技（杭州）有限公司正式成立，开启智能化创新征程",date:"2026-05-21",tag:"公司里程碑",tagClass:"milestone",image:"https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=400&fit=crop",thumb:"https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=100&h=80&fit=crop",content:`<p>2026年5月21日，<strong>征远科技（杭州）有限公司</strong>在杭州正式注册成立。作为一家专注于工业自动化控制领域的科技创新型企业，我们将以技术创新为驱动力，为客户提供高品质的智能化产品与解决方案。</p><h3>公司定位与方向</h3><p>征远科技定位于工业自动化控制领域的创新型企业，专注于<strong>智能地锁、工业控制器、物联网网关、智能传感器</strong>等产品的研发与生产，致力于为停车场、社区、工厂、物流园区等多元化场景提供高性价比的智能化解决方案。</p><h3>团队优势</h3><p>公司核心创始团队由多位拥有丰富行业经验的技术专家与管理人才组成，在工业自动化、嵌入式开发、物联网技术等领域有着深厚的积累，为公司的快速发展奠定了坚实基础。</p><ul><li>专注工业自动化控制核心领域</li><li>聚焦智能地锁与物联网产品研发</li><li>提供一站式智能化解决方案</li><li>坚持"品质铸就未来，服务创造价值"经营理念</li></ul><h3>未来展望</h3><p>站在新的起点上，征远科技将秉承<strong>"诚信、创新、专注、共赢"</strong>的核心价值观，以扎实的技术研发和优质的客户服务，努力成为工业自动化控制领域值得信赖的合作伙伴。</p><blockquote>"我们深知创业之路充满挑战，但只要专注做好产品、用心服务客户，就一定能在智能化浪潮中走出属于自己的道路。" —— 征远科技创始团队</blockquote>`},
+            2: {title:"征远科技核心研发团队组建完成",date:"2026-06-05",tag:"团队建设",tagClass:"team",image:"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=400&fit=crop",thumb:"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=100&h=80&fit=crop",content:`<p>公司成立以来，我们陆续吸纳了多位拥有丰富行业经验的工程师加入，目前<strong>核心研发团队已基本组建完成</strong>，涵盖嵌入式开发、硬件设计、物联网、机械结构等关键技术方向。</p><h3>团队构成与技术覆盖</h3><p>本次组建的研发团队覆盖了智能硬件产品研发的全流程关键环节，团队成员均有多年相关行业经验，能够为公司产品研发提供有力的技术支撑。</p><ul><li><strong>嵌入式开发组</strong>：负责单片机、嵌入式系统的底层开发</li><li><strong>硬件设计组</strong>：负责电路设计、PCB布局与产品硬件方案</li><li><strong>物联网开发组</strong>：负责4G/WiFi/蓝牙等通信模块与云平台对接</li><li><strong>机械结构组</strong>：负责产品外观、结构设计与模具开发</li><li><strong>测试与品控组</strong>：负责产品测试、品质管控与认证</li></ul><h3>团队建设理念</h3><p>征远科技始终坚持"<strong>人才是企业最宝贵的财富</strong>"的理念，致力于打造一支技术过硬、富有激情、勇于创新的年轻团队。我们提供有竞争力的薪酬福利、宽松开放的工作环境，以及充分的成长发展空间。</p><h3>团队招募持续进行</h3><p>虽然核心团队已基本到位，但我们的招募脚步不会停止。未来公司将持续招募优秀人才，特别是在<strong>算法工程、产品经理、市场拓展</strong>等岗位上。欢迎志同道合的伙伴加入我们，共同书写征远科技的发展篇章。</p>`},
+            3: {title:"首款智能地锁产品研发工作正式启动",date:"2026-06-15",tag:"产品研发",tagClass:"product",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=400&fit=crop",thumb:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=100&h=80&fit=crop",content:`<p>公司<strong>首款智能地锁产品的研发工作已正式启动</strong>。研发团队将聚焦产品的可靠性、安全性与用户体验，预计在2026年下半年完成首批原型机的开发与测试。</p><h3>产品研发方向</h3><p>作为征远科技的首款拳头产品，本款智能地锁的研发将重点关注以下几个方向：</p><ul><li><strong>产品可靠性</strong>：采用工业级元器件，确保产品长期稳定运行</li><li><strong>安全性</strong>：防砸、防撬、防水设计，适应各种户外环境</li><li><strong>智能控制</strong>：支持蓝牙、遥控等多种控制方式，操作便捷</li><li><strong>低功耗</strong>：优化电源管理，延长电池续航时间</li><li><strong>易安装</strong>：简化安装步骤，降低施工难度和成本</li></ul><h3>研发计划</h3><p>根据公司整体规划，首款产品的研发将按照以下时间节点稳步推进：</p><ul><li><strong>2026年6月</strong>：完成产品方案设计与技术评审</li><li><strong>2026年7-8月</strong>：完成硬件开发、固件开发与结构设计</li><li><strong>2026年9月</strong>：完成首批原型机的组装与初步测试</li><li><strong>2026年10-11月</strong>：进行可靠性测试、用户体验测试与优化迭代</li><li><strong>2026年12月</strong>：完成产品定型，启动小批量试产</li></ul><h3>对未来的承诺</h3><p>研发团队负责人表示："我们将以工匠精神打磨每一个细节，确保推向市场的每一款产品都经得起客户的检验。<strong>质量是我们的生命线</strong>，绝不会因为追求速度而牺牲品质。"</p>`},
+            4: {title:"征远科技杭州总部办公环境正式启用",date:"2026-05-28",tag:"公司里程碑",tagClass:"milestone",image:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=400&fit=crop",thumb:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=100&h=80&fit=crop",content:`<p>征远科技杭州总部办公室正式启用，位于<strong>浙江省杭州市西湖区西园四路创美华彩国际5幢2301</strong>。崭新的办公环境为团队的研发创新与协同办公提供了优质的工作空间。</p><h3>办公区域规划</h3><p>新办公环境经过精心规划设计，充分考虑了科技公司的工作特点，划分出多个功能区域，满足团队不同的工作需求：</p><ul><li><strong>研发开发区</strong>：开放式工位，便于团队成员沟通协作</li><li><strong>硬件测试区</strong>：专业测试设备齐全，保障产品研发顺利推进</li><li><strong>会议讨论室</strong>：多间不同规模的会议室，满足各类会议需求</li><li><strong>客户接待区</strong>：温馨舒适的洽谈空间，方便接待客户来访</li><li><strong>员工休息区</strong>：配备休息设施，让员工劳逸结合</li></ul><h3>区位优势</h3><p>办公地点位于杭州市西湖区核心商务区，交通便利、配套完善，周边餐饮、商业、酒店等配套设施齐全，为员工的工作和生活提供了便利条件，同时也方便客户和合作伙伴的来访。</p><h3>欢迎来访</h3><p>我们非常欢迎合作伙伴和客户来公司参观交流。如果您有意来访，请提前通过电话或邮件与我们联系，我们将为您安排合适的时间。</p><blockquote>办公地址：浙江省杭州市西湖区西园四路创美华彩国际5幢2301<br>联系电话：18457985505</blockquote>`},
+            5: {title:"工业自动化行业发展趋势分析：智能化升级正当时",date:"2026-06-20",tag:"行业资讯",tagClass:"industry",image:"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=400&fit=crop",thumb:"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=100&h=80&fit=crop",content:`<p>随着国家对制造业数字化、智能化转型的持续支持，<strong>工业自动化行业迎来快速发展期</strong>。物联网、人工智能等技术的融合应用，正在重塑传统工业控制的格局，为新兴企业带来广阔的市场空间。</p><h3>行业发展驱动力</h3><p>当前工业自动化行业的快速发展，主要受以下几个因素驱动：</p><ul><li><strong>国家政策支持</strong>："中国制造2025"、"工业互联网"等战略持续推进</li><li><strong>劳动力成本上升</strong>：企业对自动化、智能化设备的需求不断增加</li><li><strong>技术进步</strong>：5G、AI、物联网等技术为产业升级提供技术基础</li><li><strong>消费升级</strong>：用户对产品品质和定制化需求的提升</li><li><strong>双碳目标</strong>：节能减排推动智能化设备的应用</li></ul><h3>细分领域机遇</h3><p>在工业自动化大行业中，多个细分领域呈现出强劲的增长态势：</p><ul><li><strong>智慧停车</strong>：城市停车难问题催生智能停车设备需求</li><li><strong>物联网控制</strong>：万物互联推动物联网网关、传感器市场扩张</li><li><strong>智能安防</strong>：社区、园区智能化改造需求旺盛</li><li><strong>新能源配套</strong>：充电桩、储能等新能源基础设施快速建设</li></ul><h3>征远科技的应对</h3><p>面对行业的发展机遇，征远科技将<strong>聚焦核心赛道，专注做好产品</strong>。我们相信，只要坚持以客户需求为导向，以技术创新为驱动，初创企业同样能在大行业中找到属于自己的发展空间。</p><blockquote>"行业的春天就是创业者最好的时代。我们将以谦逊的态度学习、以开放的心态合作、以专注的精神研发，努力成为这个时代浪潮中的优秀参与者。"</blockquote>`},
+            6: {title:"征远科技2026年下半年发展规划正式发布",date:"2026-06-25",tag:"发展规划",tagClass:"plan",image:"https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=400&fit=crop",thumb:"https://images.unsplash.com/photo-1552664730-d307ca884978?w=100&h=80&fit=crop",content:`<p>公司管理层正式发布2026年下半年发展规划，明确以<strong>"夯实基础、聚焦研发、稳健起步"</strong>为核心方针，重点推进首批产品研发、生产体系建设、初期市场开拓三大战略任务。</p><h3>核心战略方针</h3><p>作为初创企业，征远科技在2026年下半年将秉承务实稳健的发展思路，不盲目追求规模，而是把精力集中在打牢基础、做出精品上。</p><h3>三大重点任务</h3><p><strong>1. 产品研发任务</strong></p><ul><li>完成首款智能地锁产品的研发与定型</li><li>启动工业控制器、物联网网关的预研工作</li><li>申请2-3项核心技术专利</li></ul><p><strong>2. 生产体系建设</strong></p><ul><li>建立完善的供应链管理体系</li><li>确定合格的代工合作伙伴</li><li>制定严格的产品质量管控流程</li></ul><p><strong>3. 市场开拓任务</strong></p><ul><li>完成公司品牌建设与官网上线</li><li>建立首批意向客户与合作伙伴关系</li><li>探索多元化的销售渠道与合作模式</li></ul><h3>给员工和合作伙伴的话</h3><p>公司管理层在规划发布会上表示，征远科技虽然刚刚起步，但我们对未来充满信心。我们会<strong>诚实面对自己的能力边界</strong>，不画大饼、不浮夸宣传，用实实在在的产品和服务赢得客户与合作伙伴的认可。</p><blockquote>"每一家伟大的公司，都始于一段平凡的起步。我们愿意用时间证明自己，与所有信任我们的伙伴共同成长。" —— 征远科技管理团队</blockquote>`}
+        };
+
+        function getUrlParam(n) {
+            const r = new RegExp("(^|&)" + n + "=([^&]*)(&|$)");
+            const m = window.location.search.substr(1).match(r);
+            return m ? decodeURIComponent(m[2]) : null;
+        }
+
+        const newsId = getUrlParam('id') || '1';
+        const article = newsData[newsId] || newsData['1'];
+
+        document.title = article.title + ' - 征远科技（杭州）有限公司';
+        document.getElementById('news-title').textContent = article.title;
+        document.getElementById('breadcrumb-title').textContent = article.title;
+        document.getElementById('news-date').textContent = '📅 ' + article.date;
+        const tagEl = document.getElementById('news-tag');
+        tagEl.textContent = article.tag;
+        tagEl.className = 'news-tag-inline ' + (article.tagClass || '');
+        document.getElementById('news-cover-img').src = article.image;
+        document.getElementById('news-cover-img').alt = article.title;
+        document.getElementById('news-content').innerHTML = article.content;
+
+        const rl = document.getElementById('related-news-list');
+        Object.entries(newsData).forEach(([id, news]) => {
+            if (id === newsId) return;
+            const d = document.createElement('div');
+            d.className = 'related-item';
+            d.innerHTML = `<div class="related-thumb"><img src="${news.thumb}" alt="${news.title}"></div><div class="related-text"><h4><a href="news-detail.html?id=${id}">${news.title}</a></h4><span>${news.date}</span></div>`;
+            rl.appendChild(d);
+        });
+
+        const searchBtn = document.getElementById('search-btn'), searchInput = document.getElementById('search-input');
+        searchBtn.addEventListener('click', () => {
+            const k = searchInput.value.trim();
+            if (k) window.location.href = `search.html?q=${encodeURIComponent(k)}`;
+        });
+        searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchBtn.click(); });
+    </script>
+<script src="/js/protect.js"></script>
+</body>
+</html>

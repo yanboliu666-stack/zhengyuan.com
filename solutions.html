@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="征远科技解决方案规划，涵盖城市停车收费、充电桩管理、消控室无人值守、智慧交通、安全驾驶预警、低速无人驾驶等领域。">
+    <meta name="keywords" content="智慧停车,充电桩管理,消控室无人值守,智慧交通,安全驾驶预警,无人驾驶,征远科技">
+    <title>解决方案 - 征远科技（杭州）有限公司</title>
+    <style>
+        * { margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif; }
+        a { text-decoration:none;color:inherit; }
+        body { overflow-x:hidden; }
+        .container { max-width:1200px;margin:0 auto;padding:0 20px; }
+        .page-title { background:linear-gradient(135deg,rgba(0,51,102,0.85),rgba(0,102,204,0.85)),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&h=400&fit=crop') center/cover;padding:80px 0;text-align:center;margin-bottom:40px; }
+        .page-title h1 { font-size:36px;color:white; }
+        .page-title p { color:rgba(255,255,255,0.9);margin-top:10px;font-size:16px; }
+        .section-title { font-size:26px;margin-bottom:25px;color:#333;position:relative;padding-left:20px; }
+        .section-title::before { content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:4px;height:24px;background-color:#0066cc; }
+
+        .navbar { background-color:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:1000; }
+        .nav-container { max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:15px 20px; }
+        .logo { font-size:17px;font-weight:bold;color:#0066cc;white-space:nowrap;letter-spacing:0.5px; }
+        .nav-toggle { display:none;background:none;border:none;font-size:28px;color:#0066cc;cursor:pointer;padding:5px 10px; }
+        .nav-links { display:flex;gap:30px;align-items:center; }
+        .nav-item { position:relative; }
+        .nav-links a { color:#333;font-size:15px;padding:5px 0;position:relative;transition:color 0.3s; }
+        .nav-links a:hover { color:#0066cc; }
+        .nav-links a.active { color:#0066cc; }
+        .nav-links a.active::after { content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background-color:#0066cc; }
+        .dropdown-menu { position:absolute;top:100%;left:0;background-color:white;box-shadow:0 5px 15px rgba(0,0,0,0.1);border-radius:5px;min-width:220px;opacity:0;visibility:hidden;transform:translateY(10px);transition:all 0.3s ease;z-index:1001; }
+        .nav-item:hover .dropdown-menu { opacity:1;visibility:visible;transform:translateY(0); }
+        .dropdown-menu a { display:block;padding:12px 20px;color:#333;transition:all 0.3s; }
+        .dropdown-menu a:hover { background-color:#f8f9fa;color:#0066cc; }
+        .search-box { display:flex;align-items:center;gap:5px; }
+        .search-box input { padding:6px 10px;border:1px solid #ddd;border-radius:4px;font-size:14px;width:160px; }
+        .search-box button { padding:6px 12px;background-color:#0066cc;color:white;border:none;border-radius:4px;cursor:pointer;font-size:14px; }
+
+        .startup-notice { background:linear-gradient(135deg,#fff8e1,#ffe0b2);border-left:4px solid #ff6b35;border-radius:8px;padding:20px 25px;margin-bottom:40px;display:flex;gap:15px;align-items:flex-start; }
+        .startup-notice .notice-icon { font-size:30px;flex-shrink:0; }
+        .startup-notice .notice-text h3 { font-size:16px;color:#d84315;margin-bottom:6px; }
+        .startup-notice .notice-text p { font-size:13px;color:#666;line-height:1.7; }
+
+        .quick-nav { background:#f8f9fa;border-radius:10px;padding:20px 25px;margin-bottom:50px;display:flex;align-items:center;gap:12px;flex-wrap:wrap; }
+        .quick-nav .nav-label { color:#666;font-size:14px;font-weight:bold;margin-right:5px; }
+        .quick-nav a { padding:7px 15px;background:white;border:1px solid #ddd;border-radius:20px;font-size:13px;color:#555;transition:all 0.3s; }
+        .quick-nav a:hover { background:#0066cc;color:white;border-color:#0066cc; }
+
+        .solution-item { margin-bottom:80px;scroll-margin-top:80px; }
+        .solution-content { display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center; }
+        .solution-text p { color:#666;line-height:1.8;margin-bottom:15px;font-size:15px; }
+        .solution-features { margin-top:20px; }
+        .solution-features h4 { font-size:18px;margin-bottom:15px;color:#333; }
+        .solution-features ul { list-style:none; }
+        .solution-features li { color:#666;margin-bottom:10px;padding-left:20px;position:relative; }
+        .solution-features li::before { content:'✓';position:absolute;left:0;color:#0066cc;font-weight:bold; }
+        .solution-stage { display:inline-block;background:#e8f0fe;color:#0066cc;padding:5px 14px;border-radius:15px;font-size:12px;margin-bottom:15px;font-weight:bold; }
+        .solution-cta { margin-top:20px; }
+        .solution-cta a { display:inline-block;background:#0066cc;color:white;padding:10px 25px;border-radius:5px;font-size:14px;transition:background 0.3s; }
+        .solution-cta a:hover { background:#0052a3; }
+        .solution-img { height:300px;border-radius:10px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,0.1);background:#f0f0f0; }
+        .solution-img img { width:100%;height:100%;object-fit:cover; }
+
+        .cta-section { background:linear-gradient(135deg,#003d7a,#0066cc);border-radius:15px;padding:50px 40px;margin-bottom:60px;text-align:center;color:white; }
+        .cta-section h2 { font-size:26px;margin-bottom:15px; }
+        .cta-section p { font-size:15px;opacity:0.9;margin-bottom:30px;line-height:1.7; }
+        .cta-btn { display:inline-block;background:white;color:#0066cc;padding:13px 35px;border-radius:5px;font-size:15px;font-weight:bold;transition:transform 0.3s;margin:5px 8px; }
+        .cta-btn:hover { transform:translateY(-2px); }
+        .cta-btn.outline { background:transparent;color:white;border:2px solid white; }
+
+        .footer { background-color:#222;color:white;padding:50px 0 20px; }
+        .footer-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;margin-bottom:30px; }
+        .footer-col h3 { font-size:18px;margin-bottom:20px; }
+        .footer-col ul { list-style:none; }
+        .footer-col ul li { margin-bottom:10px;color:#bbb;font-size:14px; }
+        .footer-col ul li a { color:#bbb;transition:color 0.3s; }
+        .footer-col ul li a:hover { color:#0066cc; }
+        .copyright { text-align:center;padding-top:20px;border-top:1px solid #444;color:#888;font-size:13px; }
+
+        @media (max-width: 992px) {
+            .nav-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-height: calc(100vh - 70px); overflow-y: auto; }
+            .nav-links.active { display: flex; }
+            .nav-links > a, .nav-item > a { padding: 12px 20px; border-bottom: 1px solid #f0f0f0; display: block; }
+            .nav-item { width: 100%; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: #f8f9fa; border-radius: 0; min-width: 100%; }
+            .dropdown-menu a { padding: 10px 35px; font-size: 14px; }
+            .search-box { padding: 12px 20px; width: 100%; }
+            .search-box input { flex: 1; width: auto; }
+            .nav-links a.active::after { display: none; }
+        }
+        @media (max-width:768px) { .logo { font-size:13px;letter-spacing:0; }
+            .page-title { padding: 50px 0; margin-bottom: 30px; }
+            .page-title h1 { font-size: 26px; }
+            .page-title p { font-size: 13px; }
+            .section-title { font-size: 20px; }
+            .startup-notice { padding: 15px; flex-direction: column; gap: 8px; }
+            .quick-nav { padding: 15px; }
+            .quick-nav a { padding: 6px 12px; font-size: 12px; }
+            .solution-item { margin-bottom: 50px; }
+            .solution-content { grid-template-columns:1fr; gap: 20px; }
+            .solution-img { height: 200px; order: -1; }
+            .solution-content > .solution-img + .solution-text { order: 1; }
+            .cta-section { padding: 30px 20px; }
+            .cta-section h2 { font-size: 20px; }
+            .cta-btn { display: block; margin: 10px auto; max-width: 260px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">征远科技（杭州）有限公司</div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="菜单">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <div class="nav-item">
+                    <a href="solutions.html" class="active">解决方案</a>
+                    <div class="dropdown-menu">
+                        <a href="#parking">城市道路停车收费</a>
+                        <a href="#charging">充电桩车位占用</a>
+                        <a href="#control">消控室无人值守</a>
+                        <a href="#traffic">智慧交通</a>
+                        <a href="#safety">安全驾驶预警</a>
+                        <a href="#driverless">低速四轮无人驾驶</a>
+                    </div>
+                </div>
+                <a href="products.html">产品中心</a>
+                <a href="news.html">新闻动态</a>
+                <a href="partners.html">合作伙伴</a>
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系我们</a>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索产品/新闻">
+                    <button id="search-btn">搜索</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-title"><div class="container"><h1>解决方案</h1><p>专业规划 · 定制服务 · 六大领域智能化方案布局</p></div></div>
+
+    <div class="container">
+        <div class="startup-notice">
+            <span class="notice-icon">🚀</span>
+            <div class="notice-text">
+                <h3>关于我们的解决方案布局</h3>
+                <p>征远科技成立于2026年5月，作为新锐科技企业，我们围绕<strong>智慧停车、智慧交通、消防安全、安全驾驶</strong>等领域，规划了完整的解决方案体系。以下方案将根据公司产品研发进度逐步落地，欢迎客户提前沟通合作需求，我们将为您提供定制化方案设计与咨询服务。</p>
+            </div>
+        </div>
+
+        <div class="quick-nav">
+            <span class="nav-label">📑 快速跳转：</span>
+            <a href="#parking">🚗 城市停车</a>
+            <a href="#charging">⚡ 充电桩管理</a>
+            <a href="#control">🔥 消控室值守</a>
+            <a href="#traffic">🚦 智慧交通</a>
+            <a href="#safety">🛡️ 驾驶预警</a>
+            <a href="#driverless">🤖 无人驾驶</a>
+        </div>
+
+        <section class="solution-item" id="parking">
+            <h2 class="section-title">城市道路停车收费</h2>
+            <div class="solution-content">
+                <div class="solution-text">
+                    <span class="solution-stage">📋 方案规划阶段</span>
+                    <p>征远科技城市道路停车收费解决方案，规划采用"<strong>智能地锁+视频识别+云端管理</strong>"一体化模式，致力于实现城市道路停车的无人化、智能化管理。</p>
+                    <p>方案设计支持微信、支付宝、ETC等多种支付方式，车主可通过手机APP自助缴费，无需人工干预，大幅提升管理效率。</p>
+                    <div class="solution-features"><h4>方案优势</h4><ul><li>无人值守，降低运营成本</li><li>精准识别，防止逃费漏费</li><li>实时监控，提高管理效率</li><li>数据统计，辅助决策分析</li></ul></div>
+                    <div class="solution-cta"><a href="contact.html">咨询方案详情 →</a></div>
+                </div>
+                <div class="solution-img"><img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=600&h=400&fit=crop" alt="城市停车"></div>
+            </div>
+        </section>
+
+        <section class="solution-item" id="charging">
+            <h2 class="section-title">充电桩车位占用管理</h2>
+            <div class="solution-content">
+                <div class="solution-img"><img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&h=400&fit=crop" alt="充电桩"></div>
+                <div class="solution-text">
+                    <span class="solution-stage">📋 方案规划阶段</span>
+                    <p>针对充电桩车位被燃油车占用的行业痛点，规划通过<strong>智能地锁与车牌识别技术</strong>，实现充电桩车位的专属管理。</p>
+                    <p>方案设计支持新能源车专属解锁、预约充电、充电完成自动解锁等功能，全方位提升充电桩的使用效率。</p>
+                    <div class="solution-features"><h4>方案优势</h4><ul><li>防止燃油车占用充电车位</li><li>提高充电桩使用效率</li><li>支持预约充电功能</li><li>充电完成自动解锁</li></ul></div>
+                    <div class="solution-cta"><a href="contact.html">咨询方案详情 →</a></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="solution-item" id="control">
+            <h2 class="section-title">消控室无人值守</h2>
+            <div class="solution-content">
+                <div class="solution-text">
+                    <span class="solution-stage">📋 方案规划阶段</span>
+                    <p>规划利用<strong>人工智能与物联网技术</strong>，实现消防控制室24小时无人值守，系统将实时监控消防设备状态，自动识别火灾报警信号。</p>
+                    <p>当发生火灾报警时，系统自动通过视频确认火情，并将报警信息推送到相关人员手机，同时联动消防设备进行处理。</p>
+                    <div class="solution-features"><h4>方案优势</h4><ul><li>24小时无人值守</li><li>AI智能识别火情</li><li>实时推送报警信息</li><li>联动消防设备自动处理</li></ul></div>
+                    <div class="solution-cta"><a href="contact.html">咨询方案详情 →</a></div>
+                </div>
+                <div class="solution-img"><img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?w=600&h=400&fit=crop" alt="消控室"></div>
+            </div>
+        </section>
+
+        <section class="solution-item" id="traffic">
+            <h2 class="section-title">智慧交通</h2>
+            <div class="solution-content">
+                <div class="solution-img"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&h=400&fit=crop" alt="智慧交通"></div>
+                <div class="solution-text">
+                    <span class="solution-stage">📋 方案规划阶段</span>
+                    <p>智慧交通方案规划涵盖路口管控、车道引导、交通诱导等多个方面，通过<strong>大数据和AI技术</strong>，致力于实现交通流量的智能调控。</p>
+                    <p>方案设计将实时采集交通流量数据，根据车流量自动调整红绿灯时长，优化路口通行效率。</p>
+                    <div class="solution-features"><h4>包含功能</h4><ul><li>路口智能管控，自适应红绿灯</li><li>车道引导，提高道路通行效率</li><li>交通诱导，实时发布路况信息</li><li>大数据分析，辅助交通规划</li></ul></div>
+                    <div class="solution-cta"><a href="contact.html">咨询方案详情 →</a></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="solution-item" id="safety">
+            <h2 class="section-title">安全驾驶预警</h2>
+            <div class="solution-content">
+                <div class="solution-text">
+                    <span class="solution-stage">📋 方案规划阶段</span>
+                    <p>规划通过<strong>车载摄像头和传感器</strong>，实时监测驾驶员状态和车辆周围环境，及时提醒驾驶员注意安全。</p>
+                    <p>方案将能够识别疲劳驾驶、分心驾驶、车道偏离、前车碰撞等危险情况，致力于降低交通事故发生率。</p>
+                    <div class="solution-features"><h4>预警功能</h4><ul><li>疲劳驾驶预警</li><li>分心驾驶预警</li><li>车道偏离预警</li><li>前车碰撞预警</li><li>行人检测预警</li></ul></div>
+                    <div class="solution-cta"><a href="contact.html">咨询方案详情 →</a></div>
+                </div>
+                <div class="solution-img"><img src="https://images.unsplash.com/photo-1485463611174-f302f6a5c1c9?w=600&h=400&fit=crop" alt="驾驶预警"></div>
+            </div>
+        </section>
+
+        <section class="solution-item" id="driverless">
+            <h2 class="section-title">低速四轮无人驾驶</h2>
+            <div class="solution-content">
+                <div class="solution-img"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600&h=400&fit=crop" alt="无人驾驶"></div>
+                <div class="solution-text">
+                    <span class="solution-stage">📋 方案规划阶段</span>
+                    <p>低速四轮无人驾驶方案规划适用于<strong>园区、景区、厂区</strong>等封闭场景，致力于提供无人接驳、无人配送、无人巡逻等服务。</p>
+                    <p>方案设计采用激光雷达、摄像头、毫米波雷达等多传感器融合技术，实现精准定位和环境感知。</p>
+                    <div class="solution-features"><h4>应用场景</h4><ul><li>园区无人接驳车</li><li>景区观光游览车</li><li>厂区物料配送车</li><li>园区安防巡逻车</li><li>无人清扫保洁车</li></ul></div>
+                    <div class="solution-cta"><a href="contact.html">咨询方案详情 →</a></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-section">
+            <h2>🤝 找到您感兴趣的方案了吗？</h2>
+            <p>我们提供方案咨询、定制设计、技术对接等多种服务<br>无论您处于项目调研还是落地阶段，都欢迎与我们交流</p>
+            <a href="contact.html" class="cta-btn">📞 立即咨询</a>
+            <a href="partners.html" class="cta-btn outline">合作伙伴</a>
+        </div>
+    </div>
+
+    <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-col"><h3>关于我们</h3><ul><li><a href="about.html">公司简介</a></li><li><a href="about.html#history">发展规划</a></li><li><a href="about.html#culture">企业文化</a></li></ul></div><div class="footer-col"><h3>解决方案</h3><ul><li><a href="#parking">城市道路停车收费</a></li><li><a href="#charging">充电桩车位占用</a></li><li><a href="#control">消控室无人值守</a></li></ul></div><div class="footer-col"><h3>联系我们</h3><ul><li>📞 19700722462</li><li>✉️ 941691983@qq.com</li><li>📍 浙江省杭州市西湖区西园四路创美华彩国际5幢2301</li></ul></div></div><div class="copyright"><p>© 2026 征远科技（杭州）有限公司 版权所有</p><p style="margin-top:8px;"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#888;text-decoration:none;"><a href="https://beian.miit.gov.cn" target="_blank" style="color: inherit; text-decoration: none;">浙ICP备2026040590号-1</a></a></p></div></div></footer>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{
+            a.addEventListener('click',function(e){
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const t=document.querySelector(href);
+                if(t) {
+                    // 移动端点击后关闭菜单
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        navToggle.textContent = '☰';
+                    }
+                    window.scrollTo({top:t.offsetTop-80,behavior:'smooth'});
+                }
+            });
+        });
+        const searchBtn=document.getElementById('search-btn'),searchInput=document.getElementById('search-input');
+        searchBtn.addEventListener('click',()=>{const k=searchInput.value.trim();if(k)window.location.href=`search.html?q=${encodeURIComponent(k)}`;});
+        searchInput.addEventListener('keypress',(e)=>{if(e.key==='Enter')searchBtn.click();});
+    </script>
+<script src="/js/protect.js"></script>
+</body>
+</html>

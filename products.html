@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="征远科技产品规划，专注智能地锁、工业控制器、物联网网关、智能传感器等系列产品的研发。">
+    <meta name="keywords" content="智能地锁,工业控制器,物联网网关,智能传感器,征远科技产品">
+    <title>产品中心 - 征远科技（杭州）有限公司</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        body { overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .page-title { background: linear-gradient(135deg, rgba(0,51,102,0.85), rgba(0,102,204,0.85)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&h=400&fit=crop') center/cover; padding: 80px 0; text-align: center; margin-bottom: 40px; }
+        .page-title h1 { font-size: 36px; color: white; }
+        .page-title p { color: rgba(255,255,255,0.9); margin-top: 10px; font-size: 16px; }
+
+        .navbar { background-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 17px; font-weight: bold; color: #0066cc; white-space: nowrap; letter-spacing: 0.5px; }
+        .nav-toggle { display: none; background: none; border: none; font-size: 28px; color: #0066cc; cursor: pointer; padding: 5px 10px; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-item { position: relative; }
+        .nav-links a { color: #333; font-size: 15px; padding: 5px 0; position: relative; transition: color 0.3s; }
+        .nav-links a:hover { color: #0066cc; }
+        .nav-links a.active { color: #0066cc; }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background-color: #0066cc; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 5px; min-width: 220px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1001; }
+        .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu a { display: block; padding: 12px 20px; color: #333; transition: all 0.3s; }
+        .dropdown-menu a:hover { background-color: #f8f9fa; color: #0066cc; }
+        .search-box { display: flex; align-items: center; gap: 5px; }
+        .search-box input { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; width: 160px; }
+        .search-box button { padding: 6px 12px; background-color: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+
+        .startup-notice { background: linear-gradient(135deg, #fff8e1, #ffe0b2); border-left: 4px solid #ff6b35; border-radius: 8px; padding: 20px 25px; margin-bottom: 40px; display: flex; gap: 15px; align-items: flex-start; }
+        .startup-notice .notice-icon { font-size: 30px; flex-shrink: 0; }
+        .startup-notice .notice-text h3 { font-size: 16px; color: #d84315; margin-bottom: 6px; }
+        .startup-notice .notice-text p { font-size: 13px; color: #666; line-height: 1.7; }
+
+        .products-container { display: grid; grid-template-columns: 230px 1fr; gap: 40px; margin-bottom: 60px; }
+        .product-sidebar { background-color: #f8f9fa; border-radius: 10px; padding: 20px; height: fit-content; position: sticky; top: 80px; }
+        .sidebar-title { font-size: 17px; font-weight: bold; margin-bottom: 20px; color: #333; padding-bottom: 12px; border-bottom: 2px solid #0066cc; }
+        .category-list { list-style: none; }
+        .category-list li { margin-bottom: 8px; }
+        .category-list li a { display: block; padding: 10px 15px; color: #555; border-radius: 5px; transition: all 0.3s; cursor: pointer; font-size: 15px; }
+        .category-list li a:hover, .category-list li a.active { background-color: #0066cc; color: white; }
+
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+        .product-category { display: none; }
+        .product-category.active { display: grid; }
+        .product-card { background-color: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #eee; position: relative; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .product-status { position: absolute; top: 10px; right: 10px; padding: 4px 12px; border-radius: 15px; font-size: 11px; font-weight: bold; color: white; z-index: 2; }
+        .status-dev { background: linear-gradient(135deg, #ff6b35, #f7931e); }
+        .status-plan { background: linear-gradient(135deg, #1976d2, #0d47a1); }
+
+        .product-img { height: 160px; overflow: hidden; background: #f0f0f0; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .product-card:hover .product-img img { transform: scale(1.05); }
+        .product-info { padding: 18px; }
+        .product-info h3 { font-size: 16px; margin-bottom: 8px; color: #333; }
+        .product-info p { color: #666; font-size: 13px; line-height: 1.5; margin-bottom: 12px; }
+        .product-btn { color: #0066cc; font-size: 13px; font-weight: bold; }
+        .product-btn:hover { text-decoration: underline; }
+
+        .consult-card { margin-top: 60px; background: linear-gradient(135deg, #003d7a, #0066cc); border-radius: 15px; padding: 40px; text-align: center; color: white; }
+        .consult-card h2 { font-size: 24px; margin-bottom: 12px; }
+        .consult-card p { font-size: 14px; opacity: 0.9; margin-bottom: 25px; line-height: 1.7; }
+        .consult-btn { display: inline-block; background: white; color: #0066cc; padding: 12px 32px; border-radius: 5px; font-size: 15px; font-weight: bold; transition: transform 0.3s; margin: 5px; }
+        .consult-btn:hover { transform: translateY(-2px); }
+        .consult-btn.outline { background: transparent; color: white; border: 2px solid white; }
+
+        .footer { background-color: #222; color: white; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        .footer-col h3 { font-size: 18px; margin-bottom: 20px; color: #fff; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; color: #bbb; font-size: 14px; }
+        .footer-col ul li a { color: #bbb; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: #0066cc; }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid #444; color: #888; font-size: 13px; }
+
+        @media (max-width: 992px) {
+            .nav-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-height: calc(100vh - 70px); overflow-y: auto; }
+            .nav-links.active { display: flex; }
+            .nav-links > a, .nav-item > a { padding: 12px 20px; border-bottom: 1px solid #f0f0f0; display: block; }
+            .nav-item { width: 100%; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: #f8f9fa; border-radius: 0; min-width: 100%; }
+            .dropdown-menu a { padding: 10px 35px; font-size: 14px; }
+            .search-box { padding: 12px 20px; width: 100%; }
+            .search-box input { flex: 1; width: auto; }
+            .nav-links a.active::after { display: none; }
+        }
+        @media (max-width: 768px) { .logo { font-size: 13px; letter-spacing: 0; }
+            .page-title { padding: 50px 0; margin-bottom: 25px; }
+            .page-title h1 { font-size: 26px; }
+            .page-title p { font-size: 13px; }
+            .startup-notice { padding: 15px; flex-direction: column; gap: 8px; }
+            .products-container { grid-template-columns: 1fr; gap: 20px; }
+            .product-sidebar { position: static; }
+            .category-list { display: flex; flex-wrap: wrap; gap: 8px; }
+            .category-list li { margin-bottom: 0; }
+            .category-list li a { padding: 8px 14px; font-size: 13px; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .product-img { height: 120px; }
+            .product-info { padding: 12px; }
+            .product-info h3 { font-size: 14px; }
+            .product-info p { font-size: 12px; }
+            .consult-card { padding: 30px 20px; }
+            .consult-card h2 { font-size: 20px; }
+            .consult-btn { display: block; margin: 10px auto; max-width: 260px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">征远科技（杭州）有限公司</div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="菜单">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <div class="nav-item">
+                    <a href="solutions.html">解决方案</a>
+                    <div class="dropdown-menu">
+                        <a href="solutions.html#parking">城市道路停车收费</a>
+                        <a href="solutions.html#charging">充电桩车位占用</a>
+                        <a href="solutions.html#control">消控室无人值守</a>
+                        <a href="solutions.html#traffic">智慧交通</a>
+                        <a href="solutions.html#safety">安全驾驶预警</a>
+                        <a href="solutions.html#driverless">低速四轮无人驾驶</a>
+                    </div>
+                </div>
+                <a href="products.html" class="active">产品中心</a>
+                <a href="news.html">新闻动态</a>
+                <a href="partners.html">合作伙伴</a>
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系我们</a>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索产品/新闻">
+                    <button id="search-btn">搜索</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-title">
+        <div class="container">
+            <h1>产品中心</h1>
+            <p>专注研发 · 品质制造 · 打造高品质智能控制产品</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="startup-notice">
+            <span class="notice-icon">🚀</span>
+            <div class="notice-text">
+                <h3>关于我们的产品规划</h3>
+                <p>作为成立于2026年的新锐科技企业，征远科技正按照清晰的产品规划稳步推进研发。以下展示的是我们的产品规划路线图，标注"<strong style="color:#ff6b35;">研发中</strong>"的产品预计于2026年下半年完成首批样机；标注"<strong style="color:#1976d2;">规划中</strong>"的产品将在2027年陆续推出。如有合作意向或定制需求，欢迎联系我们。</p>
+            </div>
+        </div>
+
+        <div class="products-container">
+            <div class="product-sidebar">
+                <h3 class="sidebar-title">产品分类</h3>
+                <ul class="category-list">
+                    <li><a class="category-btn active" data-category="dl">🔒 智能地锁系列</a></li>
+                    <li><a class="category-btn" data-category="ct">⚙️ 工业控制器</a></li>
+                    <li><a class="category-btn" data-category="gw">📡 物联网网关</a></li>
+                    <li><a class="category-btn" data-category="ss">📊 智能传感器</a></li>
+                    <li><a class="category-btn" data-category="sys">🖥️ 系统解决方案</a></li>
+                </ul>
+            </div>
+            <div class="products-content">
+                <div class="products-grid product-category active" id="category-dl">
+                    <div class="product-card"><span class="product-status status-dev">研发中</span><div class="product-img"><img src="/images/products/zy-dl01.jpg" alt="ZY-DL01"></div><div class="product-info"><h3>ZY-DL01 智能地锁</h3><p>基础款，蓝牙控制，适用于个人车位管理</p><a href="product-detail.html?id=dl01" class="product-btn">查看详情 →</a></div></div>
+                    <div class="product-card"><span class="product-status status-dev">研发中</span><div class="product-img"><img src="/images/products/zy-dl01.jpg" alt="ZY-DL02"></div><div class="product-info"><h3>ZY-DL02 遥控地锁</h3><p>遥控款，50米控制距离，适用于小区停车场</p><a href="product-detail.html?id=dl02" class="product-btn">查看详情 →</a></div></div>
+                    <div class="product-card"><span class="product-status status-plan">规划中</span><div class="product-img"><img src="/images/products/zy-dl03.jpg" alt="ZY-DL03"></div><div class="product-info"><h3>ZY-DL03 物联网地锁</h3><p>4G联网，远程监控，适用于商业停车场</p><a href="product-detail.html?id=dl03" class="product-btn">查看详情 →</a></div></div>
+                    <div class="product-card"><span class="product-status status-plan">规划中</span><div class="product-img"><img src="/images/products/zy-dl04.jpg" alt="ZY-DL04"></div><div class="product-info"><h3>ZY-DL04 太阳能地锁</h3><p>太阳能供电，免布线，适用于户外停车场</p><a href="product-detail.html?id=dl04" class="product-btn">查看详情 →</a></div></div>
+                </div>
+                <div class="products-grid product-category" id="category-ct">
+                    <div class="product-card"><span class="product-status status-dev">研发中</span><div class="product-img"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400&h=300&fit=crop" alt="ZY-CT01"></div><div class="product-info"><h3>ZY-CT01 工业控制器</h3><p>高性能，多种输入输出，稳定可靠</p><a href="product-detail.html?id=ct01" class="product-btn">查看详情 →</a></div></div>
+                    <div class="product-card"><span class="product-status status-plan">规划中</span><div class="product-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=300&fit=crop" alt="ZY-CT02"></div><div class="product-info"><h3>ZY-CT02 可编程控制器</h3><p>支持自定义编程，灵活适配各种工业场景</p><a href="product-detail.html?id=ct02" class="product-btn">查看详情 →</a></div></div>
+                </div>
+                <div class="products-grid product-category" id="category-gw">
+                    <div class="product-card"><span class="product-status status-plan">规划中</span><div class="product-img"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop" alt="ZY-GW01"></div><div class="product-info"><h3>ZY-GW01 物联网网关</h3><p>工业级，多种协议转换与数据采集</p><a href="product-detail.html?id=gw01" class="product-btn">查看详情 →</a></div></div>
+                </div>
+                <div class="products-grid product-category" id="category-ss">
+                    <div class="product-card"><span class="product-status status-plan">规划中</span><div class="product-img"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=300&fit=crop" alt="ZY-SS01"></div><div class="product-info"><h3>ZY-SS01 智能传感器</h3><p>高精度多参数传感器，实时数据采集</p><a href="product-detail.html?id=ss01" class="product-btn">查看详情 →</a></div></div>
+                </div>
+                <div class="products-grid product-category" id="category-sys">
+                    <div class="product-card"><span class="product-status status-plan">规划中</span><div class="product-img"><img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=400&h=300&fit=crop" alt="停车场管理系统"></div><div class="product-info"><h3>智能停车场管理系统</h3><p>一站式解决方案，无人值守，高效管理</p><a href="product-detail.html?id=sys01" class="product-btn">查看详情 →</a></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="consult-card">
+            <h2>🤝 对我们的产品感兴趣？</h2>
+            <p>无论是合作意向、定制需求，还是技术咨询<br>欢迎与我们的团队取得联系，我们将为您提供专业的解答</p>
+            <a href="contact.html" class="consult-btn">📞 立即咨询</a>
+            <a href="partners.html" class="consult-btn outline">合作伙伴</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h3>关于我们</h3><ul><li><a href="about.html">公司简介</a></li><li><a href="about.html#history">发展规划</a></li><li><a href="about.html#culture">企业文化</a></li></ul></div>
+                <div class="footer-col"><h3>解决方案</h3><ul><li><a href="solutions.html#parking">城市道路停车收费</a></li><li><a href="solutions.html#charging">充电桩车位占用</a></li><li><a href="solutions.html#control">消控室无人值守</a></li></ul></div>
+                <div class="footer-col"><h3>联系我们</h3><ul><li>📞 19700722462</li><li>✉️ 941691983@qq.com</li><li>📍 浙江省杭州市西湖区西园四路创美华彩国际5幢2301</li></ul></div>
+            </div>
+            <div class="copyright"><p>© 2026 征远科技（杭州）有限公司 版权所有</p><p style="margin-top:8px;"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#888;text-decoration:none;"><a href="https://beian.miit.gov.cn" target="_blank" style="color: inherit; text-decoration: none;">浙ICP备2026040590号-1</a></a></p></div>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const productCategories = document.querySelectorAll('.product-category');
+        function getUrlParam(n){const r=new RegExp("(^|&)"+n+"=([^&]*)(&|$)"),m=window.location.search.substr(1).match(r);return m?decodeURIComponent(m[2]):null;}
+        function switchCategory(cat){categoryBtns.forEach(b=>b.classList.remove('active'));productCategories.forEach(c=>c.classList.remove('active'));const btn=document.querySelector(`[data-category="${cat}"]`),panel=document.getElementById(`category-${cat}`);if(btn&&panel){btn.classList.add('active');panel.classList.add('active');}}
+        categoryBtns.forEach(btn=>{btn.addEventListener('click',()=>{switchCategory(btn.getAttribute('data-category'));});});
+        const catParam=getUrlParam('cat');if(catParam)switchCategory(catParam);
+        const searchBtn=document.getElementById('search-btn'),searchInput=document.getElementById('search-input');
+        searchBtn.addEventListener('click',()=>{const k=searchInput.value.trim();if(k)window.location.href=`search.html?q=${encodeURIComponent(k)}`;});
+        searchInput.addEventListener('keypress',(e)=>{if(e.key==='Enter')searchBtn.click();});
+    </script>
+<script src="/js/protect.js"></script>
+</body>
+</html>

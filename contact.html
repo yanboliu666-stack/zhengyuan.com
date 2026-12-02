@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="联系征远科技，获取产品咨询、技术支持和合作洽谈服务。电话：18457985505">
+    <meta name="keywords" content="征远科技联系方式,联系我们,技术支持,商务合作">
+    <title>联系我们 - 征远科技（杭州）有限公司</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        body { overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .page-title { background: linear-gradient(135deg, rgba(0,51,102,0.8), rgba(0,102,204,0.8)), url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a') center/cover; padding: 80px 0; text-align: center; margin-bottom: 60px; }
+        .page-title h1 { font-size: 36px; color: white; }
+        .page-title p { color: rgba(255,255,255,0.8); margin-top: 10px; font-size: 16px; }
+        .section-title { font-size: 24px; margin-bottom: 25px; color: #333; position: relative; padding-left: 20px; }
+        .section-title::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 22px; background-color: #0066cc; }
+
+        .navbar { background-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 17px; font-weight: bold; color: #0066cc; white-space: nowrap; letter-spacing: 0.5px; }
+        .nav-toggle { display: none; background: none; border: none; font-size: 28px; color: #0066cc; cursor: pointer; padding: 5px 10px; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-item { position: relative; }
+        .nav-links a { color: #333; font-size: 15px; padding: 5px 0; position: relative; transition: color 0.3s; }
+        .nav-links a:hover { color: #0066cc; }
+        .nav-links a.active { color: #0066cc; }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background-color: #0066cc; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 5px; min-width: 220px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1001; }
+        .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu a { display: block; padding: 12px 20px; color: #333; transition: all 0.3s; }
+        .dropdown-menu a:hover { background-color: #f8f9fa; color: #0066cc; }
+        .search-box { display: flex; align-items: center; gap: 5px; }
+        .search-box input { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; width: 160px; }
+        .search-box button { padding: 6px 12px; background-color: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+        .contact-info { padding: 35px; background: linear-gradient(135deg, #f8f9fa, #e8f0fe); border-radius: 10px; }
+        .info-item { margin-bottom: 28px; display: flex; align-items: flex-start; gap: 15px; }
+        .info-icon { width: 44px; height: 44px; background-color: #0066cc; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; flex-shrink: 0; }
+        .info-content h3 { font-size: 16px; margin-bottom: 8px; color: #333; }
+        .info-content p { color: #666; line-height: 1.7; font-size: 14px; word-break: break-all; }
+        .contact-form { padding: 35px; background-color: white; border-radius: 10px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #333; font-weight: bold; font-size: 14px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 5px; font-size: 15px; font-family: inherit; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #0066cc; }
+        .form-group textarea { height: 150px; resize: vertical; }
+        .submit-btn { width: 100%; padding: 14px; background-color: #0066cc; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.3s; }
+        .submit-btn:hover { background-color: #0052a3; }
+
+        .map-section { margin-bottom: 60px; }
+        .map-container { height: 400px; border-radius: 10px; overflow: hidden; border: 1px solid #ddd; }
+        .map-iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        .footer { background-color: #222; color: white; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        .footer-col h3 { font-size: 18px; margin-bottom: 20px; color: #fff; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; color: #bbb; font-size: 14px; }
+        .footer-col ul li a { color: #bbb; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: #0066cc; }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid #444; color: #888; font-size: 13px; }
+
+        /* ========== 移动端响应式 ========== */
+        @media (max-width: 992px) {
+            .nav-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-height: calc(100vh - 70px); overflow-y: auto; }
+            .nav-links.active { display: flex; }
+            .nav-links > a, .nav-item > a { padding: 12px 20px; border-bottom: 1px solid #f0f0f0; display: block; }
+            .nav-item { width: 100%; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: #f8f9fa; border-radius: 0; min-width: 100%; }
+            .dropdown-menu a { padding: 10px 35px; font-size: 14px; }
+            .search-box { padding: 12px 20px; width: 100%; }
+            .search-box input { flex: 1; width: auto; }
+            .nav-links a.active::after { display: none; }
+        }
+        @media (max-width: 768px) { .logo { font-size: 13px; letter-spacing: 0; }
+            .page-title { padding: 50px 0; margin-bottom: 40px; }
+            .page-title h1 { font-size: 26px; }
+            .page-title p { font-size: 13px; }
+            .section-title { font-size: 20px; }
+            .contact-container { grid-template-columns: 1fr; gap: 25px; }
+            .contact-info, .contact-form { padding: 25px 20px; }
+            .info-item { gap: 12px; margin-bottom: 22px; }
+            .info-icon { width: 38px; height: 38px; font-size: 16px; }
+            .map-container { height: 280px; }
+            .footer-grid { gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">征远科技（杭州）有限公司</div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="菜单">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <div class="nav-item">
+                    <a href="solutions.html">解决方案</a>
+                    <div class="dropdown-menu">
+                        <a href="solutions.html#parking">城市道路停车收费</a>
+                        <a href="solutions.html#charging">充电桩车位占用</a>
+                        <a href="solutions.html#control">消控室无人值守</a>
+                        <a href="solutions.html#traffic">智慧交通</a>
+                        <a href="solutions.html#safety">安全驾驶预警</a>
+                        <a href="solutions.html#driverless">低速四轮无人驾驶</a>
+                    </div>
+                </div>
+                <a href="products.html">产品中心</a>
+                <a href="news.html">新闻动态</a>
+                <a href="partners.html">合作伙伴</a>
+                <a href="about.html">关于我们</a>
+                <a href="contact.html" class="active">联系我们</a>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索产品/新闻">
+                    <button id="search-btn">搜索</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-title">
+        <div class="container">
+            <h1>联系我们</h1>
+            <p>我们随时准备为您提供专业服务</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2 class="section-title">联系方式</h2>
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-content">
+                        <h3>联系电话</h3>
+                        <p>销售热线：19700722462</p>
+                        <p>技术支持：18457985505</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-content">
+                        <h3>电子邮箱</h3>
+                        <p>商务合作：941691983@qq.com</p>
+                        <p>技术支持：941691983@qq.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <h3>公司地址</h3>
+                        <p>浙江省杭州市西湖区西园四路<br>创美华彩国际5幢2301</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">⏰</div>
+                    <div class="info-content">
+                        <h3>工作时间</h3>
+                        <p>周一至周五：9:00 - 18:00</p>
+                        <p>周六至周日：休息</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2 class="section-title">在线留言</h2>
+                <form id="contact-form">
+                    <div class="form-group"><label for="name">您的姓名 *</label><input type="text" id="name" placeholder="请输入您的姓名" required></div>
+                    <div class="form-group"><label for="phone">联系电话 *</label><input type="tel" id="phone" placeholder="请输入您的联系电话" required></div>
+                    <div class="form-group"><label for="email">电子邮箱</label><input type="email" id="email" placeholder="请输入您的电子邮箱"></div>
+                    <div class="form-group"><label for="message">留言内容 *</label><textarea id="message" placeholder="请输入您的留言内容" required></textarea></div>
+                    <button type="submit" class="submit-btn">提交留言</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="map-section">
+            <h2 class="section-title">公司位置</h2>
+            <div class="map-container">
+                <iframe class="map-iframe" 
+                        src="https://map.baidu.com/search/%E5%88%9B%E7%BE%8E%C2%B7%E5%8D%8E%E5%BD%A9%E5%9B%BD%E9%99%855%E5%B9%A2/@13366996.575,3523959.25,21z?querytype=s&da_src=shareurl&wd=%E5%88%9B%E7%BE%8E%C2%B7%E5%8D%8E%E5%BD%A9%E5%9B%BD%E9%99%855%E5%B9%A2&c=179&src=0&pn=0&sug=0&l=13&b=(13354491,3501461;13415675,3531797)&from=webmap&biz_forward=%7B%22scaler%22:1,%22styles%22:%22pl%22%7D&device_ratio=1"
+                        loading="lazy"
+                        referrerpolicy="no-referrer">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h3>关于我们</h3><ul><li><a href="about.html">公司简介</a></li><li><a href="about.html#history">发展历程</a></li><li><a href="about.html#culture">企业文化</a></li></ul></div>
+                <div class="footer-col"><h3>解决方案</h3><ul><li><a href="solutions.html#parking">城市道路停车收费</a></li><li><a href="solutions.html#charging">充电桩车位占用</a></li><li><a href="solutions.html#control">消控室无人值守</a></li></ul></div>
+                <div class="footer-col"><h3>联系我们</h3><ul><li>📞 19700722462</li><li>✉️ 941691983@qq.com</li><li>📍 浙江省杭州市西湖区西园四路创美华彩国际5幢2301</li></ul></div>
+            </div>
+            <div class="copyright"><p>© 2026 征远科技（杭州）有限公司 版权所有</p><p style="margin-top:8px;"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#888;text-decoration:none;"><a href="https://beian.miit.gov.cn" target="_blank" style="color: inherit; text-decoration: none;">浙ICP备2026040590号-1</a></a></p></div>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        const searchBtn = document.getElementById('search-btn');
+        const searchInput = document.getElementById('search-input');
+        searchBtn.addEventListener('click', () => {
+            const keyword = searchInput.value.trim();
+            if (keyword) window.location.href = `search.html?q=${encodeURIComponent(keyword)}`;
+        });
+        searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchBtn.click(); });
+
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            if (!name || !phone) { alert('请填写姓名和联系电话'); return; }
+            alert(`感谢您的留言，${name}！我们会尽快与您联系。`);
+            e.target.reset();
+        });
+    </script>
+<script src="/js/protect.js"></script>
+</body>
+</html>

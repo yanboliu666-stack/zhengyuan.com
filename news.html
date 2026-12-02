@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="征远科技新闻动态，了解公司最新里程碑、团队建设、产品研发与行业资讯。">
+    <meta name="keywords" content="征远科技新闻,公司动态,初创公司,行业资讯,工业自动化">
+    <title>新闻动态 - 征远科技（杭州）有限公司</title>
+    <style>
+        * { margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif; }
+        a { text-decoration:none;color:inherit; }
+        body { overflow-x: hidden; }
+        .container { max-width:1200px;margin:0 auto;padding:0 20px; }
+        .page-title { background:linear-gradient(135deg,rgba(0,51,102,0.85),rgba(0,102,204,0.85)),url('https://images.unsplash.com/photo-1504711434969-e33886168d4c?w=1920&h=400&fit=crop') center/cover;padding:80px 0;text-align:center;margin-bottom:40px; }
+        .page-title h1 { font-size:36px;color:white; }
+        .page-title p { color:rgba(255,255,255,0.9);margin-top:10px;font-size:16px; }
+        .navbar { background-color:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:1000; }
+        .nav-container { max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:15px 20px; }
+        .logo { font-size:17px;font-weight:bold;color:#0066cc;white-space:nowrap;letter-spacing:0.5px; }
+        .nav-toggle { display:none;background:none;border:none;font-size:28px;color:#0066cc;cursor:pointer;padding:5px 10px; }
+        .nav-links { display:flex;gap:30px;align-items:center; }
+        .nav-item { position:relative; }
+        .nav-links a { color:#333;font-size:15px;padding:5px 0;position:relative;transition:color 0.3s; }
+        .nav-links a:hover { color:#0066cc; }
+        .nav-links a.active { color:#0066cc; }
+        .nav-links a.active::after { content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background-color:#0066cc; }
+        .dropdown-menu { position:absolute;top:100%;left:0;background-color:white;box-shadow:0 5px 15px rgba(0,0,0,0.1);border-radius:5px;min-width:220px;opacity:0;visibility:hidden;transform:translateY(10px);transition:all 0.3s ease;z-index:1001; }
+        .nav-item:hover .dropdown-menu { opacity:1;visibility:visible;transform:translateY(0); }
+        .dropdown-menu a { display:block;padding:12px 20px;color:#333;transition:all 0.3s; }
+        .dropdown-menu a:hover { background-color:#f8f9fa;color:#0066cc; }
+        .search-box { display:flex;align-items:center;gap:5px; }
+        .search-box input { padding:6px 10px;border:1px solid #ddd;border-radius:4px;font-size:14px;width:160px; }
+        .search-box button { padding:6px 12px;background-color:#0066cc;color:white;border:none;border-radius:4px;cursor:pointer;font-size:14px; }
+
+        .filter-bar { background:#f8f9fa;border-radius:10px;padding:20px 25px;margin-bottom:30px;display:flex;align-items:center;gap:15px;flex-wrap:wrap; }
+        .filter-bar .filter-label { color:#666;font-size:14px;font-weight:bold; }
+        .filter-tags { display:flex;gap:10px;flex-wrap:wrap; }
+        .filter-tag { padding:6px 18px;background:white;border:1px solid #ddd;border-radius:20px;font-size:13px;color:#555;cursor:pointer;transition:all 0.3s; }
+        .filter-tag:hover,.filter-tag.active { background:#0066cc;color:white;border-color:#0066cc; }
+
+        .featured-news { margin-bottom:40px;background:linear-gradient(135deg,#003d7a,#0066cc);border-radius:15px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:0;box-shadow:0 10px 30px rgba(0,102,204,0.2); }
+        .featured-img { height:320px;overflow:hidden;position:relative; }
+        .featured-img img { width:100%;height:100%;object-fit:cover; }
+        .featured-badge { position:absolute;top:20px;left:20px;background:#ff6b35;color:white;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:bold;box-shadow:0 4px 12px rgba(255,107,53,0.4); }
+        .featured-content { padding:40px;color:white;display:flex;flex-direction:column;justify-content:center; }
+        .featured-meta { display:flex;gap:15px;margin-bottom:15px;font-size:13px;opacity:0.9;flex-wrap:wrap; }
+        .featured-tag { background:rgba(255,255,255,0.2);padding:3px 12px;border-radius:10px; }
+        .featured-content h2 { font-size:24px;margin-bottom:15px;line-height:1.4; }
+        .featured-content p { font-size:14px;line-height:1.8;opacity:0.9;margin-bottom:20px; }
+        .featured-link { display:inline-block;background:white;color:#0066cc;padding:10px 25px;border-radius:5px;font-size:14px;font-weight:bold;width:fit-content;transition:transform 0.3s; }
+        .featured-link:hover { transform:translateY(-2px); }
+
+        .news-list { margin-bottom:40px; }
+        .news-item { display:grid;grid-template-columns:220px 1fr;gap:25px;padding:25px 20px;border-bottom:1px solid #eee;transition:background-color 0.3s,transform 0.3s;border-radius:8px; }
+        .news-item:hover { background-color:#f8f9fa;transform:translateX(5px); }
+        .news-img { height:150px;border-radius:10px;overflow:hidden;position:relative; }
+        .news-img img { width:100%;height:100%;object-fit:cover;transition:transform 0.5s; }
+        .news-item:hover .news-img img { transform:scale(1.08); }
+        .news-content h3 { font-size:19px;margin-bottom:10px;color:#222;transition:color 0.3s;line-height:1.5; }
+        .news-content h3:hover { color:#0066cc; }
+        .news-meta { color:#999;font-size:13px;margin-bottom:12px;display:flex;gap:15px;align-items:center;flex-wrap:wrap; }
+        .news-tag { background:#e8f0fe;color:#0066cc;padding:2px 10px;border-radius:10px;font-size:12px; }
+        .news-tag.milestone { background:#fff3e0;color:#ff6b35; }
+        .news-tag.team { background:#e8f5e9;color:#2e7d32; }
+        .news-tag.product { background:#e3f2fd;color:#1565c0; }
+        .news-tag.industry { background:#f3e5f5;color:#6a1b9a; }
+        .news-tag.plan { background:#fce4ec;color:#c62828; }
+        .news-excerpt { color:#666;line-height:1.7;margin-bottom:15px;font-size:14px; }
+        .read-more { color:#0066cc;font-size:14px;font-weight:bold; }
+        .read-more:hover { text-decoration:underline; }
+
+        .empty-tip { text-align:center;padding:40px 20px;background:#f8f9fa;border-radius:10px;margin-bottom:40px;border:2px dashed #ddd; }
+        .empty-tip .empty-icon { font-size:50px;display:block;margin-bottom:15px; }
+        .empty-tip h3 { font-size:18px;color:#555;margin-bottom:10px; }
+        .empty-tip p { color:#888;font-size:14px;line-height:1.6; }
+
+        .subscribe-section { background:linear-gradient(135deg,#f8f9fa,#e8f0fe);border-radius:15px;padding:40px;margin-bottom:60px;text-align:center; }
+        .subscribe-section h3 { font-size:22px;color:#333;margin-bottom:10px; }
+        .subscribe-section p { color:#666;font-size:14px;margin-bottom:25px;line-height:1.7; }
+        .subscribe-btn { display:inline-block;background:#0066cc;color:white;padding:12px 32px;border-radius:5px;font-size:15px;font-weight:bold;transition:transform 0.3s; }
+        .subscribe-btn:hover { transform:translateY(-2px); }
+
+        .pagination { text-align:center;margin:40px 0 60px; }
+        .pagination a { display:inline-block;padding:8px 16px;margin:0 4px;border:1px solid #ddd;border-radius:5px;color:#666;transition:all 0.3s;font-size:14px; }
+        .pagination a:hover,.pagination a.active { background-color:#0066cc;color:white;border-color:#0066cc; }
+        .pagination a.disabled { color:#ccc;cursor:not-allowed; }
+        .pagination a.disabled:hover { background:white;color:#ccc;border-color:#ddd; }
+
+        .footer { background-color:#222;color:white;padding:50px 0 20px; }
+        .footer-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;margin-bottom:30px; }
+        .footer-col h3 { font-size:18px;margin-bottom:20px; }
+        .footer-col ul { list-style:none; }
+        .footer-col ul li { margin-bottom:10px;color:#bbb;font-size:14px; }
+        .footer-col ul li a { color:#bbb;transition:color 0.3s; }
+        .footer-col ul li a:hover { color:#0066cc; }
+        .copyright { text-align:center;padding-top:20px;border-top:1px solid #444;color:#888;font-size:13px; }
+
+        @media (max-width: 992px) {
+            .nav-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-height: calc(100vh - 70px); overflow-y: auto; }
+            .nav-links.active { display: flex; }
+            .nav-links > a, .nav-item > a { padding: 12px 20px; border-bottom: 1px solid #f0f0f0; display: block; }
+            .nav-item { width: 100%; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: #f8f9fa; border-radius: 0; min-width: 100%; }
+            .dropdown-menu a { padding: 10px 35px; font-size: 14px; }
+            .search-box { padding: 12px 20px; width: 100%; }
+            .search-box input { flex: 1; width: auto; }
+            .nav-links a.active::after { display: none; }
+        }
+        @media (max-width:768px) { .logo { font-size:13px;letter-spacing:0; }
+            .page-title { padding:50px 0; margin-bottom:30px; }
+            .page-title h1 { font-size:26px; }
+            .page-title p { font-size:13px; }
+            .filter-bar { padding:15px; }
+            .featured-news { grid-template-columns:1fr; }
+            .featured-img { height:200px; }
+            .featured-content { padding:25px 20px; }
+            .featured-content h2 { font-size:18px; }
+            .news-item { grid-template-columns:1fr; gap:15px; padding:20px 10px; }
+            .news-img { height:180px; }
+            .news-content h3 { font-size:16px; }
+            .subscribe-section { padding:30px 20px; }
+            .subscribe-section h3 { font-size:18px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">征远科技（杭州）有限公司</div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="菜单">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <div class="nav-item">
+                    <a href="solutions.html">解决方案</a>
+                    <div class="dropdown-menu">
+                        <a href="solutions.html#parking">城市道路停车收费</a>
+                        <a href="solutions.html#charging">充电桩车位占用</a>
+                        <a href="solutions.html#control">消控室无人值守</a>
+                        <a href="solutions.html#traffic">智慧交通</a>
+                        <a href="solutions.html#safety">安全驾驶预警</a>
+                        <a href="solutions.html#driverless">低速四轮无人驾驶</a>
+                    </div>
+                </div>
+                <a href="products.html">产品中心</a>
+                <a href="news.html" class="active">新闻动态</a>
+                <a href="partners.html">合作伙伴</a>
+                <a href="about.html">关于我们</a>
+                <a href="contact.html">联系我们</a>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索产品/新闻">
+                    <button id="search-btn">搜索</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-title">
+        <div class="container">
+            <h1>新闻动态</h1>
+            <p>记录征远科技每一步成长 · 见证我们的奋斗历程</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="filter-bar">
+            <span class="filter-label">📂 新闻分类：</span>
+            <div class="filter-tags">
+                <span class="filter-tag active">全部</span>
+                <span class="filter-tag">公司里程碑</span>
+                <span class="filter-tag">团队建设</span>
+                <span class="filter-tag">产品研发</span>
+                <span class="filter-tag">行业资讯</span>
+                <span class="filter-tag">发展规划</span>
+            </div>
+        </div>
+
+        <div class="featured-news">
+            <div class="featured-img">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop" alt="征远科技正式成立">
+                <span class="featured-badge">🌟 头条新闻</span>
+            </div>
+            <div class="featured-content">
+                <div class="featured-meta">
+                    <span>📅 2026-05-21</span>
+                    <span class="featured-tag">公司里程碑</span>
+                </div>
+                <h2><a href="news-detail.html?id=1">征远科技（杭州）有限公司正式成立，开启智能化创新征程</a></h2>
+                <p>2026年5月21日，征远科技（杭州）有限公司在杭州正式注册成立。作为一家专注于工业自动化控制领域的科技创新型企业，我们将以技术创新为驱动力，为客户提供高品质的智能化产品与解决方案。</p>
+                <a href="news-detail.html?id=1" class="featured-link">阅读全文 →</a>
+            </div>
+        </div>
+
+        <div class="news-list">
+            <div class="news-item">
+                <div class="news-img"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400&h=300&fit=crop" alt="团队组建"></div>
+                <div class="news-content">
+                    <h3><a href="news-detail.html?id=2">征远科技核心研发团队组建完成</a></h3>
+                    <div class="news-meta"><span>📅 2026-06-05</span><span class="news-tag team">团队建设</span></div>
+                    <p class="news-excerpt">公司成立以来，我们陆续吸纳了多位拥有丰富行业经验的工程师加入，目前核心研发团队已基本组建完成，涵盖嵌入式开发、硬件设计、物联网、机械结构等关键技术方向。</p>
+                    <a href="news-detail.html?id=2" class="read-more">阅读全文 →</a>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <div class="news-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=300&fit=crop" alt="产品研发"></div>
+                <div class="news-content">
+                    <h3><a href="news-detail.html?id=3">首款智能地锁产品研发工作正式启动</a></h3>
+                    <div class="news-meta"><span>📅 2026-06-15</span><span class="news-tag product">产品研发</span></div>
+                    <p class="news-excerpt">公司首款智能地锁产品的研发工作已正式启动。研发团队将聚焦产品的可靠性、安全性与用户体验，预计在2026年下半年完成首批原型机的开发与测试。</p>
+                    <a href="news-detail.html?id=3" class="read-more">阅读全文 →</a>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <div class="news-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=300&fit=crop" alt="办公环境"></div>
+                <div class="news-content">
+                    <h3><a href="news-detail.html?id=4">征远科技杭州总部办公环境正式启用</a></h3>
+                    <div class="news-meta"><span>📅 2026-05-28</span><span class="news-tag milestone">公司里程碑</span></div>
+                    <p class="news-excerpt">征远科技杭州总部办公室正式启用，位于浙江省杭州市西湖区西园四路创美华彩国际5幢2301。崭新的办公环境为团队的研发创新与协同办公提供了优质的工作空间。</p>
+                    <a href="news-detail.html?id=4" class="read-more">阅读全文 →</a>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <div class="news-img"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=300&fit=crop" alt="行业趋势"></div>
+                <div class="news-content">
+                    <h3><a href="news-detail.html?id=5">工业自动化行业发展趋势分析：智能化升级正当时</a></h3>
+                    <div class="news-meta"><span>📅 2026-06-20</span><span class="news-tag industry">行业资讯</span></div>
+                    <p class="news-excerpt">随着国家对制造业数字化、智能化转型的持续支持，工业自动化行业迎来快速发展期。物联网、人工智能等技术的融合应用，正在重塑传统工业控制的格局，为新兴企业带来广阔的市场空间。</p>
+                    <a href="news-detail.html?id=5" class="read-more">阅读全文 →</a>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <div class="news-img"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop" alt="发展规划"></div>
+                <div class="news-content">
+                    <h3><a href="news-detail.html?id=6">征远科技2026年下半年发展规划正式发布</a></h3>
+                    <div class="news-meta"><span>📅 2026-06-25</span><span class="news-tag plan">发展规划</span></div>
+                    <p class="news-excerpt">公司管理层正式发布2026年下半年发展规划，明确以"夯实基础、聚焦研发、稳健起步"为核心方针，重点推进首批产品研发、生产体系建设、初期市场开拓三大战略任务。</p>
+                    <a href="news-detail.html?id=6" class="read-more">阅读全文 →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-tip">
+            <span class="empty-icon">📰</span>
+            <h3>更多精彩内容，敬请期待</h3>
+            <p>作为一家年轻的初创企业，我们正在快速成长中<br>未来将持续为您带来更多产品发布、团队动态和行业洞察</p>
+        </div>
+
+        <div class="pagination">
+            <a href="#" class="disabled">« 上一页</a>
+            <a href="#" class="active">1</a>
+            <a href="#" class="disabled">下一页 »</a>
+        </div>
+
+        <div class="subscribe-section">
+            <h3>📬 关注征远科技 · 不错过每一次成长</h3>
+            <p>想第一时间了解我们的产品发布、技术分享和企业动态吗？<br>欢迎通过电话或邮件与我们建立联系</p>
+            <a href="contact.html" class="subscribe-btn">📞 联系我们</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h3>关于我们</h3><ul><li><a href="about.html">公司简介</a></li><li><a href="about.html#history">发展规划</a></li><li><a href="about.html#culture">企业文化</a></li></ul></div>
+                <div class="footer-col"><h3>解决方案</h3><ul><li><a href="solutions.html#parking">城市道路停车收费</a></li><li><a href="solutions.html#charging">充电桩车位占用</a></li><li><a href="solutions.html#control">消控室无人值守</a></li></ul></div>
+                <div class="footer-col"><h3>联系我们</h3><ul><li>📞 19700722462</li><li>✉️ 941691983@qq.com</li><li>📍 浙江省杭州市西湖区西园四路创美华彩国际5幢2301</li></ul></div>
+            </div>
+            <div class="copyright"><p>© 2026 征远科技（杭州）有限公司 版权所有</p><p style="margin-top:8px;"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#888;text-decoration:none;"><a href="https://beian.miit.gov.cn" target="_blank" style="color: inherit; text-decoration: none;">浙ICP备2026040590号-1</a></a></p></div>
+        </div>
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        const searchBtn=document.getElementById('search-btn'),searchInput=document.getElementById('search-input');
+        searchBtn.addEventListener('click',()=>{const k=searchInput.value.trim();if(k)window.location.href=`search.html?q=${encodeURIComponent(k)}`;});
+        searchInput.addEventListener('keypress',(e)=>{if(e.key==='Enter')searchBtn.click();});
+
+        const filterTags = document.querySelectorAll('.filter-tag');
+        filterTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                filterTags.forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+            });
+        });
+    </script>
+<script src="/js/protect.js"></script>
+</body>
+</html>

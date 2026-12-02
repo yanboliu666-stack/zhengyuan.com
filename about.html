@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="征远科技（杭州）有限公司，成立于2026年的工业自动化创新企业，专注智能地锁、物联网控制等领域，以技术创新驱动产业升级。">
+    <meta name="keywords" content="征远科技,公司简介,初创企业,工业自动化,智能控制,创新团队">
+    <title>关于我们 - 征远科技（杭州）有限公司</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        body { overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .page-title { background: linear-gradient(135deg, rgba(0,51,102,0.8), rgba(0,102,204,0.8)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=400&fit=crop') center/cover; padding: 80px 0; text-align: center; margin-bottom: 60px; }
+        .page-title h1 { font-size: 36px; color: white; }
+        .page-title p { color: rgba(255,255,255,0.8); margin-top: 10px; font-size: 16px; }
+        .section-title { font-size: 28px; margin-bottom: 30px; color: #333; position: relative; padding-left: 20px; }
+        .section-title::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 24px; background-color: #0066cc; }
+
+        /* 导航栏 */
+        .navbar { background-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 17px; font-weight: bold; color: #0066cc; white-space: nowrap; letter-spacing: 0.5px; }
+        .nav-toggle { display: none; background: none; border: none; font-size: 28px; color: #0066cc; cursor: pointer; padding: 5px 10px; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-item { position: relative; }
+        .nav-links a { color: #333; font-size: 15px; padding: 5px 0; position: relative; transition: color 0.3s; }
+        .nav-links a:hover { color: #0066cc; }
+        .nav-links a.active { color: #0066cc; }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background-color: #0066cc; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 5px; min-width: 220px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1001; }
+        .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu a { display: block; padding: 12px 20px; color: #333; transition: all 0.3s; }
+        .dropdown-menu a:hover { background-color: #f8f9fa; color: #0066cc; }
+        .search-box { display: flex; align-items: center; gap: 5px; }
+        .search-box input { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; width: 160px; }
+        .search-box button { padding: 6px 12px; background-color: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+
+        .startup-badge { display: inline-block; background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(255,107,53,0.3); }
+
+        .company-intro { margin-bottom: 60px; }
+        .intro-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .intro-text p { color: #666; line-height: 1.9; margin-bottom: 15px; font-size: 15px; }
+        .intro-text strong { color: #0066cc; }
+        .intro-img { height: 320px; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .intro-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        .highlights { margin-bottom: 60px; }
+        .highlights-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .highlight-card { background: linear-gradient(135deg, #0066cc, #0052a3); color: white; border-radius: 10px; padding: 30px 20px; text-align: center; transition: transform 0.3s; }
+        .highlight-card:hover { transform: translateY(-5px); }
+        .highlight-icon { font-size: 32px; margin-bottom: 10px; display: block; }
+        .highlight-number { font-size: 28px; font-weight: bold; display: block; word-break: break-all; }
+        .highlight-label { font-size: 14px; opacity: 0.85; margin-top: 8px; }
+
+        .history { margin-bottom: 60px; padding: 60px 0; background-color: #f8f9fa; }
+        .history-intro { text-align: center; max-width: 700px; margin: 0 auto 40px; color: #666; line-height: 1.8; font-size: 15px; }
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::after { content: ''; position: absolute; width: 2px; background-color: #0066cc; top: 0; bottom: 0; left: 50%; margin-left: -1px; }
+        .timeline-item { padding: 10px 40px; position: relative; width: 50%; margin-bottom: 30px; }
+        .timeline-item::after { content: ''; position: absolute; width: 16px; height: 16px; right: -8px; background-color: white; border: 4px solid #0066cc; top: 15px; border-radius: 50%; z-index: 1; }
+        .timeline-item.now::after { background-color: #ff6b35; border-color: #ff6b35; box-shadow: 0 0 0 5px rgba(255,107,53,0.2); }
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -8px; }
+        .timeline-content { padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .timeline-content h3 { font-size: 18px; margin-bottom: 10px; color: #0066cc; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .timeline-content .now-tag { background: #ff6b35; color: white; font-size: 11px; padding: 2px 10px; border-radius: 10px; font-weight: normal; }
+        .timeline-content .plan-tag { background: #e8f0fe; color: #0066cc; font-size: 11px; padding: 2px 10px; border-radius: 10px; font-weight: normal; }
+        .timeline-content p { color: #666; line-height: 1.6; font-size: 14px; }
+
+        .culture { margin-bottom: 60px; }
+        .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .culture-card { text-align: center; padding: 40px 30px; border-radius: 10px; background-color: #f8f9fa; transition: box-shadow 0.3s, transform 0.3s; border-bottom: 3px solid transparent; }
+        .culture-card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.1); transform: translateY(-5px); border-bottom-color: #0066cc; }
+        .culture-icon { font-size: 48px; margin-bottom: 20px; display: block; }
+        .culture-card h3 { font-size: 20px; margin-bottom: 15px; color: #0066cc; }
+        .culture-card p { color: #666; line-height: 1.7; }
+
+        .advantages { margin-bottom: 60px; padding: 60px 0; background: linear-gradient(135deg, #f8f9fa, #e8f0fe); border-radius: 15px; }
+        .advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 0 30px; }
+        .advantage-item { background: white; border-radius: 10px; padding: 25px; display: flex; gap: 18px; align-items: flex-start; transition: transform 0.3s; }
+        .advantage-item:hover { transform: translateX(5px); }
+        .advantage-num { background: linear-gradient(135deg, #0066cc, #0099ff); color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; flex-shrink: 0; }
+        .advantage-text h4 { font-size: 16px; color: #333; margin-bottom: 8px; }
+        .advantage-text p { color: #777; font-size: 14px; line-height: 1.7; }
+
+        .cta-section { margin-bottom: 60px; background: linear-gradient(135deg, #003d7a, #0066cc); border-radius: 15px; padding: 50px 40px; text-align: center; color: white; }
+        .cta-section h2 { font-size: 26px; margin-bottom: 15px; }
+        .cta-section p { font-size: 15px; opacity: 0.9; margin-bottom: 30px; line-height: 1.7; }
+        .cta-btn { display: inline-block; background: white; color: #0066cc; padding: 13px 35px; border-radius: 5px; font-size: 15px; font-weight: bold; transition: transform 0.3s; margin: 5px 8px; }
+        .cta-btn:hover { transform: translateY(-2px); }
+        .cta-btn.outline { background: transparent; color: white; border: 2px solid white; }
+
+        .footer { background-color: #222; color: white; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        .footer-col h3 { font-size: 18px; margin-bottom: 20px; color: #fff; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; color: #bbb; font-size: 14px; }
+        .footer-col ul li a { color: #bbb; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: #0066cc; }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid #444; color: #888; font-size: 13px; }
+
+        /* ========== 移动端响应式 ========== */
+        @media (max-width: 992px) {
+            .nav-toggle { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 0;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links > a, .nav-item > a {
+                padding: 12px 20px;
+                border-bottom: 1px solid #f0f0f0;
+                display: block;
+            }
+            .nav-item { width: 100%; }
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: #f8f9fa;
+                border-radius: 0;
+                min-width: 100%;
+            }
+            .dropdown-menu a { padding: 10px 35px; font-size: 14px; }
+            .search-box {
+                padding: 12px 20px;
+                width: 100%;
+            }
+            .search-box input { flex: 1; width: auto; }
+            .nav-links a.active::after { display: none; }
+        }
+        @media (max-width: 768px) { .logo { font-size: 13px; letter-spacing: 0; }
+            .page-title { padding: 50px 0; margin-bottom: 40px; }
+            .page-title h1 { font-size: 26px; }
+            .page-title p { font-size: 13px; }
+            .section-title { font-size: 22px; }
+            .intro-content { grid-template-columns: 1fr; gap: 25px; }
+            .intro-img { height: 220px; }
+            .highlights-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .highlight-card { padding: 20px 10px; }
+            .highlight-icon { font-size: 26px; }
+            .highlight-number { font-size: 20px; }
+            .highlight-label { font-size: 12px; }
+            .history { padding: 40px 0; }
+            .timeline::after { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 15px; }
+            .timeline-item.right { left: 0; }
+            .timeline-item::after, .timeline-item.right::after { left: 12px; right: auto; }
+            .culture-grid { gap: 15px; }
+            .culture-card { padding: 25px 20px; }
+            .advantages { padding: 40px 0; }
+            .advantages-grid { padding: 0 15px; grid-template-columns: 1fr; }
+            .cta-section { padding: 35px 20px; }
+            .cta-section h2 { font-size: 20px; }
+            .cta-btn { display: block; margin: 10px auto; max-width: 280px; }
+            .footer-grid { gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">征远科技（杭州）有限公司</div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="菜单">☰</button>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">首页</a>
+                <div class="nav-item">
+                    <a href="solutions.html">解决方案</a>
+                    <div class="dropdown-menu">
+                        <a href="solutions.html#parking">城市道路停车收费</a>
+                        <a href="solutions.html#charging">充电桩车位占用</a>
+                        <a href="solutions.html#control">消控室无人值守</a>
+                        <a href="solutions.html#traffic">智慧交通</a>
+                        <a href="solutions.html#safety">安全驾驶预警</a>
+                        <a href="solutions.html#driverless">低速四轮无人驾驶</a>
+                    </div>
+                </div>
+                <a href="products.html">产品中心</a>
+                <a href="news.html">新闻动态</a>
+                <a href="partners.html">合作伙伴</a>
+                <a href="about.html" class="active">关于我们</a>
+                <a href="contact.html">联系我们</a>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索产品/新闻">
+                    <button id="search-btn">搜索</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-title">
+        <div class="container">
+            <h1>关于我们</h1>
+            <p>年轻 · 创新 · 专业 —— 一家充满活力的科技新锐</p>
+        </div>
+    </div>
+
+    <section class="company-intro">
+        <div class="container">
+            <h2 class="section-title">公司简介</h2>
+            <div class="intro-content">
+                <div class="intro-text">
+                    <span class="startup-badge">🚀 新锐科技企业</span>
+                    <p><strong>征远科技（杭州）有限公司</strong>成立于<strong>2026年5月21日</strong>，是一家专注于工业自动化控制领域的科技创新型企业，总部位于浙江省杭州市。</p>
+                    <p>作为一家充满激情的初创公司，我们汇聚了一支拥有丰富行业经验的核心创始团队，专注于<strong>智能地锁、工业控制器、物联网网关</strong>等产品的研发与解决方案输出，致力于为停车场、社区、工厂、物流园区等场景提供高性价比的智能化产品。</p>
+                    <p>虽然我们刚刚起步，但我们对技术的执着、对品质的追求、对客户的诚意从未改变。秉承<strong>"品质铸就未来，服务创造价值"</strong>的经营理念，我们正以扎实的脚步，向着成为工业自动化控制领域的优秀解决方案提供商而不懈努力。</p>
+                </div>
+                <div class="intro-img">
+                    <img src="/images/about/about-company.jpg" alt="征远科技办公环境">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="highlights">
+        <div class="container">
+            <div class="highlights-grid">
+                <div class="highlight-card"><span class="highlight-icon">🚀</span><span class="highlight-number">2026</span><span class="highlight-label">公司成立年份</span></div>
+                <div class="highlight-card"><span class="highlight-icon">💡</span><span class="highlight-number">100%</span><span class="highlight-label">自主研发投入</span></div>
+                <div class="highlight-card"><span class="highlight-icon">👥</span><span class="highlight-number">青年</span><span class="highlight-label">技术精英团队</span></div>
+                <div class="highlight-card"><span class="highlight-icon">🎯</span><span class="highlight-number">6+</span><span class="highlight-label">行业解决方案</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="history" id="history">
+        <div class="container">
+            <h2 class="section-title">发展规划</h2>
+            <p class="history-intro">从2026年5月21日启航，征远科技以技术创新为引擎，<br>我们正按照清晰的战略蓝图，一步一个脚印地稳步前行。</p>
+            <div class="timeline">
+                <div class="timeline-item left now"><div class="timeline-content"><h3>2026年5月 <span class="now-tag">起点</span></h3><p>征远科技（杭州）有限公司在杭州正式成立，组建核心创始团队，开启工业自动化控制领域的创新征程</p></div></div>
+                <div class="timeline-item right"><div class="timeline-content"><h3>2026年下半年 <span class="plan-tag">规划中</span></h3><p>完成首批智能地锁、工业控制器产品的研发与小批量试产，建立完善的产品测试体系</p></div></div>
+                <div class="timeline-item left"><div class="timeline-content"><h3>2027年 <span class="plan-tag">愿景</span></h3><p>实现首批客户落地，完善销售与售后服务网络，启动多项技术专利申请</p></div></div>
+                <div class="timeline-item right"><div class="timeline-content"><h3>2028年 <span class="plan-tag">愿景</span></h3><p>产品线扩展至物联网网关、智能传感器等领域，业务覆盖长三角主要城市</p></div></div>
+                <div class="timeline-item left"><div class="timeline-content"><h3>未来 <span class="plan-tag">愿景</span></h3><p>成为国内工业自动化控制领域具有影响力的解决方案提供商，助力中国智造产业升级</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="culture" id="culture">
+        <div class="container">
+            <h2 class="section-title">企业文化</h2>
+            <div class="culture-grid">
+                <div class="culture-card"><span class="culture-icon">🎯</span><h3>企业使命</h3><p>用科技赋能工业，让智能化触手可及</p></div>
+                <div class="culture-card"><span class="culture-icon">🌟</span><h3>企业愿景</h3><p>成为工业自动化控制领域值得信赖的合作伙伴</p></div>
+                <div class="culture-card"><span class="culture-icon">💎</span><h3>核心价值观</h3><p>诚信、创新、专注、共赢</p></div>
+                <div class="culture-card"><span class="culture-icon">🤝</span><h3>服务理念</h3><p>用心倾听 · 专业响应 · 长期相伴</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="advantages">
+        <div class="container">
+            <h2 class="section-title" style="text-align:center; padding-left:0;">为什么选择我们</h2>
+            <div class="advantages-grid">
+                <div class="advantage-item"><div class="advantage-num">01</div><div class="advantage-text"><h4>专业团队</h4><p>核心团队来自工业自动化行业一线，拥有多年产品研发和项目实施经验</p></div></div>
+                <div class="advantage-item"><div class="advantage-num">02</div><div class="advantage-text"><h4>初创活力</h4><p>作为新生力量，我们更愿意倾听客户需求，提供高度定制化的灵活服务</p></div></div>
+                <div class="advantage-item"><div class="advantage-num">03</div><div class="advantage-text"><h4>高性价比</h4><p>初创公司精简高效的运营模式，让我们能提供更具竞争力的产品价格</p></div></div>
+                <div class="advantage-item"><div class="advantage-num">04</div><div class="advantage-text"><h4>响应迅速</h4><p>扁平化的组织架构，让客户的每一个需求都能得到第一时间的响应和处理</p></div></div>
+                <div class="advantage-item"><div class="advantage-num">05</div><div class="advantage-text"><h4>长期主义</h4><p>我们相信只有长期陪伴客户成长，才能真正建立持久的合作关系</p></div></div>
+                <div class="advantage-item"><div class="advantage-num">06</div><div class="advantage-text"><h4>持续创新</h4><p>把研发投入放在首位，不断推出符合市场需求的创新产品和解决方案</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="cta-section">
+            <h2>与我们一起，开启智能化新篇章</h2>
+            <p>无论您是寻找产品合作的客户，还是希望加入我们的优秀人才<br>我们都期待与您建立深度联系</p>
+            <a href="contact.html" class="cta-btn">📞 立即联系我们</a>
+            <a href="products.html" class="cta-btn outline">🔍 浏览我们的产品</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h3>关于我们</h3><ul><li><a href="about.html">公司简介</a></li><li><a href="about.html#history">发展规划</a></li><li><a href="about.html#culture">企业文化</a></li></ul></div>
+                <div class="footer-col"><h3>解决方案</h3><ul><li><a href="solutions.html#parking">城市道路停车收费</a></li><li><a href="solutions.html#charging">充电桩车位占用</a></li><li><a href="solutions.html#control">消控室无人值守</a></li></ul></div>
+                <div class="footer-col"><h3>联系我们</h3><ul><li>📞 19700722462</li><li>✉️ 941691983@qq.com</li><li>📍 浙江省杭州市西湖区西园四路创美华彩国际5幢2301</li></ul></div>
+            </div>
+            <div class="copyright"><p>© 2026 征远科技（杭州）有限公司 版权所有</p><p style="margin-top:8px;"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#888;text-decoration:none;"><a href="https://beian.miit.gov.cn" target="_blank" style="color: inherit; text-decoration: none;">浙ICP备2026040590号-1</a></a></p></div>
+        </div>
+    </footer>
+
+    <script>
+        // 汉堡菜单
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        const searchBtn = document.getElementById('search-btn');
+        const searchInput = document.getElementById('search-input');
+        searchBtn.addEventListener('click', () => {
+            const keyword = searchInput.value.trim();
+            if (keyword) window.location.href = `search.html?q=${encodeURIComponent(keyword)}`;
+        });
+        searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchBtn.click(); });
+    </script>
+<script src="/js/protect.js"></script>
+</body>
+</html>
